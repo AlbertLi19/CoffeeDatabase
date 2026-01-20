@@ -1,6 +1,7 @@
 # CPTS321-Albert_Li-In-Class-Exercises
 
-
+Albert Li
+11871844
 
 ## Getting started
 
