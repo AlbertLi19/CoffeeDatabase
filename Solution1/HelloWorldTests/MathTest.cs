@@ -20,7 +20,7 @@ namespace HelloWorld.Math;
         [Test]
         public void TestAddNegativeCase()
         {
-            Assert.That(Math.Add(-1, -1), Is.EqualTo(-22));
+            Assert.That(Math.Add(-1, -1), Is.EqualTo(-2));
         }
 
         [Test]
@@ -32,7 +32,10 @@ namespace HelloWorld.Math;
         [Test]
         public void TestEdgeMaxCase()
         {
-            Assert.Throws<OverflowException>(() => Math.Add(int.MaxValue, 2));
+            Assert.Throws<OverflowException>(() =>
+            {
+                Math.Add(int.MaxValue, 2);
+            });
         }
         
     }
