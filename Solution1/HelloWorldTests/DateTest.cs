@@ -11,6 +11,16 @@ public class DateTest
     {
     }
 
+    /*
+    [TestCase(aYear: 2012, ExpectedResult = true)]
+    [TestCase(aYear: 2007, ExpectedResult = false)]
+    public bool TestIsLead(int aYear)
+    {
+        var date = new Date(aDay: 1, aMonth: 1, aYear);
+        return date.IsLeap();
+    }
+    */
+    
     [Test]
     public void TestDateNormalCase()
     {
@@ -18,31 +28,31 @@ public class DateTest
     }
 
     [Test]
-    public void TestDateNegativeCase()
+    public void TestDateNormalCase2()
     {
         Assert.That(Date.IsLeap(5), Is.False);
     }
     
     [Test]
-    public void TestDatePositiveCase2()
+    public void TestDateEdgeCase()
     {
         Assert.That(Date.IsLeap(400), Is.True);
     }
     
     [Test]
-    public void TestDateNegativeCase2()
+    public void TestDateEdgeCase2()
     {
         Assert.That(Date.IsLeap(500), Is.False);
     }
 
     [Test]
-    public void TestDateZeroCase()
+    public void TestDateEdgeCase3()
     {
         Assert.That(Date.IsLeap(0), Is.True);
     }
     
     [Test]
-    public void TestDatePositiveCase3()
+    public void TestDateNormalCase3()
     {
         Assert.That(Date.IsLeap(504), Is.True);
     }
