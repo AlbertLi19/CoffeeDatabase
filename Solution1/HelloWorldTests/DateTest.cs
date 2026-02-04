@@ -40,6 +40,12 @@ public class DateTest
     {
         Assert.That(Date.IsLeap(0), Is.True);
     }
+    
+    [Test]
+    public void TestDatePositiveCase3()
+    {
+        Assert.That(Date.IsLeap(504), Is.True);
+    }
     /*
     [Test]
     public void TestEdgeMaxCase()
