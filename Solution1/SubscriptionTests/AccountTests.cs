@@ -1,6 +1,6 @@
 ﻿namespace SubscriptionTests
 {
-    public class Tests
+    public class AccountTests
     {
         [SetUp]
         public void Setup()
@@ -8,7 +8,7 @@
         }
 
         [Test]
-        public void Test1()
+        public void NormalCaseRegisterCustomer()
         {
             Assert.Pass();
         }
