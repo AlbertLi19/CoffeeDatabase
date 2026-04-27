@@ -1,10 +1,19 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 18
+VisualStudioVersion = 18.4.11626.88
+MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HelloWorld", "HelloWorld\HelloWorld.csproj", "{E4B8D9CD-748A-4BD7-8D95-CC51A5630CD2}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HelloWorldTests", "HelloWorldTests\HelloWorldTests.csproj", "{D49EF21E-B2CB-4966-B4A6-E833D7224B4F}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HelloWorldFileStream", "HelloWorldFileStream\HelloWorldFileStream.csproj", "{0A43F42F-425B-410C-916B-30910DE6CDA3}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SubscriptionEngine", "SubscriptionEngine\SubscriptionEngine.csproj", "{DCDA3197-BEB0-4ECA-8D93-3160A61F5B8D}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SubscriptionTests", "SubscriptionTests\SubscriptionTests.csproj", "{DAE4BA6C-30E3-4C49-BE3D-F1771D20B0E4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SubscriptionUI", "SubscriptionUI\SubscriptionUI.csproj", "{59DF3444-31EC-4B77-B484-4E43E650E191}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -24,5 +33,23 @@ Global
 		{0A43F42F-425B-410C-916B-30910DE6CDA3}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{0A43F42F-425B-410C-916B-30910DE6CDA3}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{0A43F42F-425B-410C-916B-30910DE6CDA3}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DCDA3197-BEB0-4ECA-8D93-3160A61F5B8D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DCDA3197-BEB0-4ECA-8D93-3160A61F5B8D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DCDA3197-BEB0-4ECA-8D93-3160A61F5B8D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DCDA3197-BEB0-4ECA-8D93-3160A61F5B8D}.Release|Any CPU.Build.0 = Release|Any CPU
+		{DAE4BA6C-30E3-4C49-BE3D-F1771D20B0E4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DAE4BA6C-30E3-4C49-BE3D-F1771D20B0E4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DAE4BA6C-30E3-4C49-BE3D-F1771D20B0E4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DAE4BA6C-30E3-4C49-BE3D-F1771D20B0E4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{59DF3444-31EC-4B77-B484-4E43E650E191}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{59DF3444-31EC-4B77-B484-4E43E650E191}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{59DF3444-31EC-4B77-B484-4E43E650E191}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{59DF3444-31EC-4B77-B484-4E43E650E191}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {82A3FF32-1774-47CB-9DED-94AEDAAB16DA}
 	EndGlobalSection
 EndGlobal
