@@ -6,7 +6,7 @@ namespace SubscriptionEngine.Repositories
 {
     public interface IUserRepository
     {
-        void AddUser(User user);
+        void Add(User user);
 
         User GetUserByID(Guid id);
 
