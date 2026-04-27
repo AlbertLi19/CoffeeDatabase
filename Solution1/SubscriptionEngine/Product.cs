@@ -6,5 +6,12 @@ namespace SubscriptionEngine
 {
     public abstract class Product
     {
+        public Guid ID { get;}
+
+        public string name;
+
+        public double pricePerSize;
+
+
     }
 }
