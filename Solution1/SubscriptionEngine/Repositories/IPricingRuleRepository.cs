@@ -6,5 +6,8 @@ namespace SubscriptionEngine.Repositories
 {
     public interface IPricingRuleRepository
     {
+        void Add(IPricingRule pricingRule);
+
+        List<IPricingRule> GetAll();
     }
 }

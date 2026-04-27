@@ -4,7 +4,30 @@ using System.Text;
 
 namespace SubscriptionEngine.Repositories
 {
-    public class InMemorySubscriptionRepository
+    public class InMemorySubscriptionRepository : ISubscriptionRepository
     {
+        private List<Subscription> subscriptions = new List<Subscription>();
+
+        public void Add(Subscription subscription)
+        {
+            subscriptions.Add(subscription);
+        }
+
+        public Subscription GetSubscriptionByID(Guid id)
+        {
+            try
+            {
+                return this.subscriptions.SingleOrDefault(s => s.ID == id) ?? throw new KeyNotFoundException($"Subscription with ID {id} not found.");
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
+        public List<Subscription> GetAll()
+        {
+            return subscriptions;
+        }
     }
 }

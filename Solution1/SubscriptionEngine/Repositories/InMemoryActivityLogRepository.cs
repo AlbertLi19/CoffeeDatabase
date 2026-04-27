@@ -4,7 +4,18 @@ using System.Text;
 
 namespace SubscriptionEngine.Repositories
 {
-    public class InMemoryActivityLogRepository
+    public class InMemoryActivityLogRepository : IActivityLogRepository
     {
+        private List<ActivityLogEntry> activityLogs = new List<ActivityLogEntry>();
+
+        public void Add(ActivityLogEntry entry)
+        {
+            activityLogs.Add(entry);
+        }
+
+        public List<ActivityLogEntry> GetAll()
+        {
+            return activityLogs;
+        }
     }
 }
