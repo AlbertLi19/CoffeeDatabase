@@ -4,7 +4,7 @@ using System.Text;
 
 namespace SubscriptionEngine.Repositories
 {
-    internal class InMemoryActivityLogRepository
+    public class InMemoryActivityLogRepository
     {
     }
 }

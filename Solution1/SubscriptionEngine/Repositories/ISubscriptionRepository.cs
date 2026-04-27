@@ -4,7 +4,7 @@ using System.Text;
 
 namespace SubscriptionEngine.Repositories
 {
-    internal interface ISubscriptionRepository
+    public interface ISubscriptionRepository
     {
     }
 }

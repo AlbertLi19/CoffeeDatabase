@@ -4,7 +4,7 @@ using System.Text;
 
 namespace SubscriptionEngine.Repositories
 {
-    internal interface IActivityLogRepository
+    public interface IActivityLogRepository
     {
     }
 }
