@@ -1,6 +1,6 @@
 ﻿namespace SubscriptionUI
 {
-    partial class Form1
+    partial class MainForm
     {
         /// <summary>
         ///  Required designer variable.
@@ -28,12 +28,32 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
+            RegistrationButton = new Button();
+            SuspendLayout();
+            // 
+            // RegistrationButton
+            // 
+            RegistrationButton.Location = new Point(51, 85);
+            RegistrationButton.Name = "RegistrationButton";
+            RegistrationButton.Size = new Size(287, 162);
+            RegistrationButton.TabIndex = 0;
+            RegistrationButton.Text = "Create Account";
+            RegistrationButton.UseVisualStyleBackColor = true;
+            RegistrationButton.Click += RegistrationButton_Click;
+            // 
+            // MainForm
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(RegistrationButton);
+            Name = "MainForm";
             Text = "Form1";
+            ResumeLayout(false);
         }
 
         #endregion
+
+        private Button RegistrationButton;
     }
 }
