@@ -82,7 +82,7 @@ namespace SubscriptionTests
         public void ExceptionalCaseRegisterBlankEmail()
         {
             RegistrationRequest registrationRequest = CreateRegistrationRequest(UserRole.SystemAdministrator, string.Empty);
-            Assert.That(accountHandler.Register(registrationRequest), Is.Null);
+            Assert.Throws<System.Exception>(() => accountHandler.Register(registrationRequest));
         }
 
         [Test]
@@ -91,7 +91,7 @@ namespace SubscriptionTests
             RegistrationRequest registrationRequest = CreateRegistrationRequest(UserRole.SystemAdministrator, "test@gmail.com");
             RegistrationRequest dupeRequest = CreateRegistrationRequest(UserRole.Customer, "test@gmail.com");
             accountHandler.Register(registrationRequest);
-            Assert.That(accountHandler.Register(dupeRequest), Is.Null);
+            Assert.Throws<System.Exception>(() => accountHandler.Register(dupeRequest));
         }
 
         private static RegistrationRequest CreateRegistrationRequest(UserRole role, string email)
