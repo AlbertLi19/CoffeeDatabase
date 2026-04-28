@@ -10,6 +10,11 @@ namespace SubscriptionEngine.Repositories
 
         public void Add(Product product)
         {
+            if (product == null)
+            {
+                throw new Exception("Product cannot be null.");
+            }
+
             products.Add(product);
         }
 
@@ -17,7 +22,7 @@ namespace SubscriptionEngine.Repositories
         {
             try
             {
-                return this.products.SingleOrDefault(p => p.ID == id) ?? throw new KeyNotFoundException($"Product with ID {id} not found.");
+                return this.products.SingleOrDefault(p => p.ID == id) ?? throw new Exception($"Product with ID {id} not found.");
             }
             catch
             {
@@ -28,6 +33,11 @@ namespace SubscriptionEngine.Repositories
         public List<Product> GetAll()
         {
             return products;
+        }
+
+        public List<CoffeeProduct> GetCoffeeProducts()
+        {
+            return products.OfType<CoffeeProduct>().ToList();
         }
     }
 }

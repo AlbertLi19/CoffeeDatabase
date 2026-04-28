@@ -17,7 +17,7 @@ namespace SubscriptionEngine
 
         public double PricePerSize { get; set; }
 
-        public CoffeeProduct(string name, string origin, RoastType roast, List<string> flavorNotes, List<int> bagSize, double pricePerSize) : base(name)
+        public CoffeeProduct(Guid supplierGuid, string name, string origin, RoastType roast, List<string> flavorNotes, List<int> bagSize, double pricePerSize) : base(name, supplierGuid)
         {
             this.Origin = origin;
             this.Roast = roast;

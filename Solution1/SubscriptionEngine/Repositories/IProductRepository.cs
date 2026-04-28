@@ -11,5 +11,7 @@ namespace SubscriptionEngine.Repositories
         Product GetByID(Guid id);
 
         List<Product> GetAll();
+
+        List<CoffeeProduct> GetCoffeeProducts();
     }
 }

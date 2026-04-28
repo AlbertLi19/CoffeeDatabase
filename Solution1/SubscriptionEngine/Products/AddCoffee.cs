@@ -6,6 +6,8 @@ namespace SubscriptionEngine.Products
 {
     public class AddCoffee
     {
+        public Guid SupplierGuid { get; set; }
+
         public string Name { get; set; }
 
         public string Origin { get; set; }

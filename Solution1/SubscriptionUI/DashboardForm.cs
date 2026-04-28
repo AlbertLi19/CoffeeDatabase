@@ -30,7 +30,7 @@ namespace SubscriptionUI
             UserControl dashboardControl = this.applicationContext.CurrentUser.Role switch
             {
                 UserRole.Customer => new CustomerDashboardControl(this.applicationContext),
-                UserRole.SystemAdministrator => new SystemAdminDashboardControl(this.applicationContext),
+                UserRole.SystemAdministrator => new SystemAdministratorDashboardControl(this.applicationContext),
                 UserRole.Supplier => new SupplierDashboardControl(this.applicationContext),
                 UserRole.SubscriptionManager => new SubscriptionManagerDashboardControl(this.applicationContext),
                 _ => throw new Exception("Unknown user role.")

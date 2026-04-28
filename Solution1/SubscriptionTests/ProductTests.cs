@@ -30,6 +30,7 @@ namespace SubscriptionTests
         {
             Supplier supplier = CreateSupplier();
             AddCoffee addCoffeeRequest = this.CreateCoffeeRequest();
+            addCoffeeRequest.SupplierGuid = supplier.ID;
             CoffeeProduct coffee = productHandler.AddCoffee(supplier, addCoffeeRequest);
             Assert.That(coffee.Name, Is.EqualTo("Ethiopian Yirgacheffe"));
             Assert.That(coffee.SupplierGuid, Is.EqualTo(supplier.ID));
@@ -42,6 +43,7 @@ namespace SubscriptionTests
         {
             Supplier supplier = CreateSupplier();
             AddCoffee addCoffeeRequest = this.CreateCoffeeRequest();
+            addCoffeeRequest.SupplierGuid = supplier.ID;
             CoffeeProduct coffee = productHandler.AddCoffee(supplier, addCoffeeRequest);
             List<ActivityLogEntry> logs = activityLogRepository.GetAll();
             Assert.That(logs, Has.Count.EqualTo(1));

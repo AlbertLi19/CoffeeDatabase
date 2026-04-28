@@ -12,9 +12,9 @@ namespace SubscriptionEngine
 
         public string Name { get; private set; }
 
-        public Product(string name) {
+        public Product(string name, Guid supplierGuid) {
             this.ID = Guid.NewGuid();
-            this.SupplierGuid = Guid.NewGuid();
+            this.SupplierGuid = supplierGuid;
             this.Name = name;
         }
     }
