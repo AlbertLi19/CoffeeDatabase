@@ -17,5 +17,10 @@ namespace SubscriptionUI
             this.applicationContext = applicationContext;
             InitializeComponent();
         }
+
+        private void AddCoffeeButton_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }

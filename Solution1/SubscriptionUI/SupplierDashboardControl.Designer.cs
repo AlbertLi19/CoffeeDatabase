@@ -28,10 +28,44 @@
         /// </summary>
         private void InitializeComponent()
         {
-            components = new System.ComponentModel.Container();
-            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            SupplierDashboardLabel = new Label();
+            AddCoffeeButton = new Button();
+            SuspendLayout();
+            // 
+            // SupplierDashboardLabel
+            // 
+            SupplierDashboardLabel.AutoSize = true;
+            SupplierDashboardLabel.Location = new Point(79, 63);
+            SupplierDashboardLabel.Name = "SupplierDashboardLabel";
+            SupplierDashboardLabel.Size = new Size(110, 15);
+            SupplierDashboardLabel.TabIndex = 0;
+            SupplierDashboardLabel.Text = "Supplier Dashboard";
+            // 
+            // AddCoffeeButton
+            // 
+            AddCoffeeButton.Location = new Point(76, 156);
+            AddCoffeeButton.Name = "AddCoffeeButton";
+            AddCoffeeButton.Size = new Size(351, 174);
+            AddCoffeeButton.TabIndex = 1;
+            AddCoffeeButton.Text = "Add Coffee";
+            AddCoffeeButton.UseVisualStyleBackColor = true;
+            AddCoffeeButton.Click += AddCoffeeButton_Click;
+            // 
+            // SupplierDashboardControl
+            // 
+            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(AddCoffeeButton);
+            Controls.Add(SupplierDashboardLabel);
+            Name = "SupplierDashboardControl";
+            Size = new Size(1030, 586);
+            ResumeLayout(false);
+            PerformLayout();
         }
 
         #endregion
+
+        private Label SupplierDashboardLabel;
+        private Button AddCoffeeButton;
     }
 }
