@@ -15,5 +15,11 @@ namespace SubscriptionUI
             RegisterForm registerForm = new RegisterForm(this.applicationContext);
             registerForm.ShowDialog();
         }
+
+        private void LoginButton_Click(object sender, EventArgs e)
+        {
+            LoginForm loginForm = new LoginForm(this.applicationContext);
+            loginForm.ShowDialog();
+        }
     }
 }

@@ -26,6 +26,9 @@ namespace SubscriptionUI
                 User user = this.applicationContext.AuthenticationHandler.Login(this.LoginEmailTextBox.Text, this.LoginPasswordTextBox.Text);
                 this.applicationContext.CurrentUser = user;
                 MessageBox.Show($"Logged in as {user.Name}", "Login successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                // this.OpenDashboard(user);
+
+                this.Close();
             }
             catch (Exception ex)
             {

@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             RegistrationButton = new Button();
+            LoginButton = new Button();
             SuspendLayout();
             // 
             // RegistrationButton
@@ -41,11 +42,22 @@
             RegistrationButton.UseVisualStyleBackColor = true;
             RegistrationButton.Click += RegistrationButton_Click;
             // 
+            // LoginButton
+            // 
+            LoginButton.Location = new Point(400, 85);
+            LoginButton.Name = "LoginButton";
+            LoginButton.Size = new Size(315, 162);
+            LoginButton.TabIndex = 1;
+            LoginButton.Text = "Login";
+            LoginButton.UseVisualStyleBackColor = true;
+            LoginButton.Click += LoginButton_Click;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(LoginButton);
             Controls.Add(RegistrationButton);
             Name = "MainForm";
             Text = "Form1";
@@ -55,5 +67,6 @@
         #endregion
 
         private Button RegistrationButton;
+        private Button LoginButton;
     }
 }
