@@ -47,14 +47,14 @@
             // 
             // CoffeeNameTextBox
             // 
-            CoffeeNameTextBox.Location = new Point(203, 33);
+            CoffeeNameTextBox.Location = new Point(155, 49);
             CoffeeNameTextBox.Name = "CoffeeNameTextBox";
             CoffeeNameTextBox.Size = new Size(121, 23);
             CoffeeNameTextBox.TabIndex = 0;
             // 
             // CoffeeOriginTextBox
             // 
-            CoffeeOriginTextBox.Location = new Point(203, 96);
+            CoffeeOriginTextBox.Location = new Point(155, 101);
             CoffeeOriginTextBox.Name = "CoffeeOriginTextBox";
             CoffeeOriginTextBox.Size = new Size(132, 23);
             CoffeeOriginTextBox.TabIndex = 1;
@@ -70,7 +70,7 @@
             // AddCoffeeNameLabel
             // 
             AddCoffeeNameLabel.AutoSize = true;
-            AddCoffeeNameLabel.Location = new Point(22, 36);
+            AddCoffeeNameLabel.Location = new Point(27, 49);
             AddCoffeeNameLabel.Name = "AddCoffeeNameLabel";
             AddCoffeeNameLabel.Size = new Size(107, 15);
             AddCoffeeNameLabel.TabIndex = 4;
@@ -79,7 +79,7 @@
             // CoffeeOriginLabel
             // 
             CoffeeOriginLabel.AutoSize = true;
-            CoffeeOriginLabel.Location = new Point(26, 104);
+            CoffeeOriginLabel.Location = new Point(31, 104);
             CoffeeOriginLabel.Name = "CoffeeOriginLabel";
             CoffeeOriginLabel.Size = new Size(108, 15);
             CoffeeOriginLabel.TabIndex = 5;
@@ -88,7 +88,7 @@
             // RoastTypeLabel
             // 
             RoastTypeLabel.AutoSize = true;
-            RoastTypeLabel.Location = new Point(21, 160);
+            RoastTypeLabel.Location = new Point(31, 155);
             RoastTypeLabel.Name = "RoastTypeLabel";
             RoastTypeLabel.Size = new Size(98, 15);
             RoastTypeLabel.TabIndex = 6;
@@ -123,8 +123,10 @@
             // 
             // RoastTypeComboBox
             // 
+            RoastTypeComboBox.DropDownStyle = ComboBoxStyle.DropDownList;
             RoastTypeComboBox.FormattingEnabled = true;
-            RoastTypeComboBox.Location = new Point(139, 154);
+            RoastTypeComboBox.Items.AddRange(new object[] { "Light", "Medium", "Dark" });
+            RoastTypeComboBox.Location = new Point(155, 152);
             RoastTypeComboBox.Name = "RoastTypeComboBox";
             RoastTypeComboBox.Size = new Size(181, 23);
             RoastTypeComboBox.TabIndex = 11;

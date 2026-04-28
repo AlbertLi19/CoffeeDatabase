@@ -20,7 +20,8 @@ namespace SubscriptionUI
 
         private void AddCoffeeButton_Click(object sender, EventArgs e)
         {
-
+            AddCoffeeForm addCoffeeForm = new AddCoffeeForm(this.applicationContext);
+            addCoffeeForm.ShowDialog();
         }
     }
 }

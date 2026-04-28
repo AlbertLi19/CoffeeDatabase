@@ -1,5 +1,6 @@
 using SubscriptionEngine.AccountManagement;
 using SubscriptionEngine.Authentication;
+using SubscriptionEngine.Products;
 using SubscriptionEngine.Repositories;
 
 namespace SubscriptionUI
@@ -23,10 +24,12 @@ namespace SubscriptionUI
         {
             InMemoryUserRepository userRepository = new InMemoryUserRepository();
             InMemoryActivityLogRepository activityLogRepository = new InMemoryActivityLogRepository();
+            InMemoryProductRepository productRepository = new InMemoryProductRepository();
             ThirdPartyAuthenticator authenticator = new ThirdPartyAuthenticator();
             AuthenticationHandler authenticationHandler = new AuthenticationHandler(authenticator, userRepository);
             AccountHandler accountHandler = new AccountHandler(userRepository, activityLogRepository, authenticator);
-            return new WinFormsApplicationContext(accountHandler, authenticationHandler);
+            ProductHandler productHandler = new ProductHandler(productRepository, activityLogRepository);
+            return new WinFormsApplicationContext(accountHandler, authenticationHandler, productHandler);
         }
     }
 }
