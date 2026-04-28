@@ -9,5 +9,7 @@ namespace SubscriptionEngine.Repositories
         public void Add(ActivityLogEntry entry);
 
         public List<ActivityLogEntry> GetAll();
+
+        public List<ActivityLogEntry> GetByUserID(Guid userID);
     }
 }

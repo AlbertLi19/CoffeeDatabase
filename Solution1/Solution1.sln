@@ -3,12 +3,6 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
 VisualStudioVersion = 18.4.11626.88
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HelloWorld", "HelloWorld\HelloWorld.csproj", "{E4B8D9CD-748A-4BD7-8D95-CC51A5630CD2}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HelloWorldTests", "HelloWorldTests\HelloWorldTests.csproj", "{D49EF21E-B2CB-4966-B4A6-E833D7224B4F}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HelloWorldFileStream", "HelloWorldFileStream\HelloWorldFileStream.csproj", "{0A43F42F-425B-410C-916B-30910DE6CDA3}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SubscriptionEngine", "SubscriptionEngine\SubscriptionEngine.csproj", "{DCDA3197-BEB0-4ECA-8D93-3160A61F5B8D}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SubscriptionTests", "SubscriptionTests\SubscriptionTests.csproj", "{DAE4BA6C-30E3-4C49-BE3D-F1771D20B0E4}"
@@ -21,18 +15,6 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{E4B8D9CD-748A-4BD7-8D95-CC51A5630CD2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{E4B8D9CD-748A-4BD7-8D95-CC51A5630CD2}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{E4B8D9CD-748A-4BD7-8D95-CC51A5630CD2}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{E4B8D9CD-748A-4BD7-8D95-CC51A5630CD2}.Release|Any CPU.Build.0 = Release|Any CPU
-		{D49EF21E-B2CB-4966-B4A6-E833D7224B4F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{D49EF21E-B2CB-4966-B4A6-E833D7224B4F}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{D49EF21E-B2CB-4966-B4A6-E833D7224B4F}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{D49EF21E-B2CB-4966-B4A6-E833D7224B4F}.Release|Any CPU.Build.0 = Release|Any CPU
-		{0A43F42F-425B-410C-916B-30910DE6CDA3}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{0A43F42F-425B-410C-916B-30910DE6CDA3}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{0A43F42F-425B-410C-916B-30910DE6CDA3}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{0A43F42F-425B-410C-916B-30910DE6CDA3}.Release|Any CPU.Build.0 = Release|Any CPU
 		{DCDA3197-BEB0-4ECA-8D93-3160A61F5B8D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{DCDA3197-BEB0-4ECA-8D93-3160A61F5B8D}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{DCDA3197-BEB0-4ECA-8D93-3160A61F5B8D}.Release|Any CPU.ActiveCfg = Release|Any CPU

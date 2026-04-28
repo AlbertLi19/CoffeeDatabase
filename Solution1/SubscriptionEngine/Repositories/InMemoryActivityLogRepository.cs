@@ -17,5 +17,10 @@ namespace SubscriptionEngine.Repositories
         {
             return activityLogs;
         }
+
+        public List<ActivityLogEntry> GetByUserID(Guid userID)
+        {
+            return activityLogs.FindAll(entry => entry.UserID == userID);
+        }
     }
 }
