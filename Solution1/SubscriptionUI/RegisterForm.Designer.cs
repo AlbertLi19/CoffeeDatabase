@@ -105,6 +105,7 @@
             RegisterButton.TabIndex = 7;
             RegisterButton.Text = "Register";
             RegisterButton.UseVisualStyleBackColor = true;
+            RegisterButton.Click += RegisterButton_Click;
             // 
             // NameLabel
             // 
@@ -132,7 +133,6 @@
             EmailLabel.Size = new Size(66, 15);
             EmailLabel.TabIndex = 10;
             EmailLabel.Text = "Enter Email";
-            EmailLabel.Click += label3_Click;
             // 
             // AddressLabel
             // 
