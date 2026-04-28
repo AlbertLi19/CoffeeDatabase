@@ -23,35 +23,28 @@ namespace SubscriptionEngine.AccountManagement
 
         public User Register(RegistrationRequest request)
         {
-            try
-            {
-                if (request == null)
-                {
-                    return null;
-                }
-
-                // Validate request
-                if (!this.ValidateRequest(request))
-                {
-                    throw new Exception("Invalid request. All fields are required.");
-                }
-
-                // Check if email is already registered
-                if (this.userRepository.GetByEmail(request.Email) != null)
-                {
-                    throw new Exception("Email is already registered. Please use a different email.");
-                }
-
-                User user = this.CreateUser(request);
-
-                this.userRepository.Add(user);
-                this.RegisterActivity(user);
-                return user;
-            }
-            catch
+            if (request == null)
             {
                 return null;
             }
+
+            // Validate request
+            if (!this.ValidateRequest(request))
+            {
+                throw new Exception("Invalid request. All fields are required.");
+            }
+
+            // Check if email is already registered
+            if (this.userRepository.GetByEmail(request.Email) != null)
+            {
+                throw new Exception("Email is already registered. Please use a different email.");
+            }
+
+            User user = this.CreateUser(request);
+
+            this.userRepository.Add(user);
+            this.RegisterActivity(user);
+            return user;
         }
 
         private bool ValidateRequest(RegistrationRequest request)
