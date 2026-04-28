@@ -1,4 +1,5 @@
 using SubscriptionEngine.AccountManagement;
+using SubscriptionEngine.Authentication;
 using SubscriptionEngine.Repositories;
 
 namespace SubscriptionUI
@@ -22,8 +23,10 @@ namespace SubscriptionUI
         {
             InMemoryUserRepository userRepository = new InMemoryUserRepository();
             InMemoryActivityLogRepository activityLogRepository = new InMemoryActivityLogRepository();
-            AccountHandler accountHandler = new AccountHandler(userRepository, activityLogRepository);
-            return new WinFormsApplicationContext(accountHandler);
+            ThirdPartyAuthenticator authenticator = new ThirdPartyAuthenticator();
+            AuthenticationHandler authenticationHandler = new AuthenticationHandler(authenticator, userRepository);
+            AccountHandler accountHandler = new AccountHandler(userRepository, activityLogRepository, authenticator);
+            return new WinFormsApplicationContext(accountHandler, authenticationHandler);
         }
     }
 }
