@@ -2,22 +2,34 @@
 using SubscriptionEngine;
 using SubscriptionEngine.Repositories;
 using SubscriptionEngine.AccountManagement;
+using SubscriptionEngine.Authentication;
 
 namespace SubscriptionTests
 {
     public class AccountTests
     {
+        private InMemoryUserRepository userRepository;
+
+        private InMemoryActivityLogRepository activityLogRepository;
+
+        private ThirdPartyAuthenticator authenticator;
+
+        private AccountHandler accountHandler;
+
         [SetUp]
         public void Setup()
         {
+
+            userRepository = new InMemoryUserRepository();
+            activityLogRepository = new InMemoryActivityLogRepository();
+            authenticator = new ThirdPartyAuthenticator();
+
+            accountHandler = new AccountHandler(userRepository, activityLogRepository, authenticator);
         }
 
         [Test]
         public void NormalCaseRegisterToActivityLog()
         {
-            InMemoryUserRepository userRepository = new InMemoryUserRepository();
-            InMemoryActivityLogRepository activityLogRepository = new InMemoryActivityLogRepository();
-            AccountHandler accountHandler = new AccountHandler(userRepository, activityLogRepository);
             RegistrationRequest registrationRequest = CreateRegistrationRequest(UserRole.Customer, "testemail@gmail.com");
             User newUser = accountHandler.Register(registrationRequest);
             List<ActivityLogEntry> logs = activityLogRepository.GetByUserID(newUser.ID);
@@ -29,9 +41,6 @@ namespace SubscriptionTests
         [Test]
         public void NormalCaseRegisterCustomer()
         {
-            InMemoryUserRepository userRepository = new InMemoryUserRepository();
-            InMemoryActivityLogRepository activityLogRepository = new InMemoryActivityLogRepository();
-            AccountHandler accountHandler = new AccountHandler(userRepository, activityLogRepository);
             RegistrationRequest registrationRequest = CreateRegistrationRequest(UserRole.Customer, "testemail@gmail.com");
             User newUser = accountHandler.Register(registrationRequest);
             Assert.That(newUser, Is.TypeOf<Customer>());
@@ -42,9 +51,6 @@ namespace SubscriptionTests
         [Test]
         public void NormalCaseRegisterAdmin()
         {
-            InMemoryUserRepository userRepository = new InMemoryUserRepository();
-            InMemoryActivityLogRepository activityLogRepository = new InMemoryActivityLogRepository();
-            AccountHandler accountHandler = new AccountHandler(userRepository, activityLogRepository);
             RegistrationRequest registrationRequest = CreateRegistrationRequest(UserRole.SystemAdministrator, "testemail@gmail.com");
             User newUser = accountHandler.Register(registrationRequest);
             Assert.That(newUser, Is.TypeOf<SystemAdministrator>());
@@ -55,9 +61,6 @@ namespace SubscriptionTests
         [Test]
         public void NormalCaseRegisterSubscriptionManager()
         {
-            InMemoryUserRepository userRepository = new InMemoryUserRepository();
-            InMemoryActivityLogRepository activityLogRepository = new InMemoryActivityLogRepository();
-            AccountHandler accountHandler = new AccountHandler(userRepository, activityLogRepository);
             RegistrationRequest registrationRequest = CreateRegistrationRequest(UserRole.SubscriptionManager, "testemail@gmail.com");
             User newUser = accountHandler.Register(registrationRequest);
             Assert.That(newUser, Is.TypeOf<SubscriptionManager>());
@@ -68,9 +71,6 @@ namespace SubscriptionTests
         [Test]
         public void NormalCaseRegisterSupplier()
         {
-            InMemoryUserRepository userRepository = new InMemoryUserRepository();
-            InMemoryActivityLogRepository activityLogRepository = new InMemoryActivityLogRepository();
-            AccountHandler accountHandler = new AccountHandler(userRepository, activityLogRepository);
             RegistrationRequest registrationRequest = CreateRegistrationRequest(UserRole.Supplier, "testemail@gmail.com");
             User newUser = accountHandler.Register(registrationRequest);
             Assert.That(newUser, Is.TypeOf<Supplier>());
@@ -81,9 +81,6 @@ namespace SubscriptionTests
         [Test]
         public void ExceptionalCaseRegisterBlankEmail()
         {
-            InMemoryUserRepository userRepository = new InMemoryUserRepository();
-            InMemoryActivityLogRepository activityLogRepository = new InMemoryActivityLogRepository();
-            AccountHandler accountHandler = new AccountHandler(userRepository, activityLogRepository);
             RegistrationRequest registrationRequest = CreateRegistrationRequest(UserRole.SystemAdministrator, string.Empty);
             Assert.That(accountHandler.Register(registrationRequest), Is.Null);
         }
@@ -91,9 +88,6 @@ namespace SubscriptionTests
         [Test]
         public void ExceptionalCaseRegisterEmailAlreadyExists()
         {
-            InMemoryUserRepository userRepository = new InMemoryUserRepository();
-            InMemoryActivityLogRepository activityLogRepository = new InMemoryActivityLogRepository();
-            AccountHandler accountHandler = new AccountHandler(userRepository, activityLogRepository);
             RegistrationRequest registrationRequest = CreateRegistrationRequest(UserRole.SystemAdministrator, "test@gmail.com");
             RegistrationRequest dupeRequest = CreateRegistrationRequest(UserRole.Customer, "test@gmail.com");
             accountHandler.Register(registrationRequest);

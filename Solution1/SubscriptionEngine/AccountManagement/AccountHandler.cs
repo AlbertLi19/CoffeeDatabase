@@ -7,6 +7,7 @@ namespace SubscriptionEngine.AccountManagement
     using System;
     using System.Collections.Generic;
     using System.Text;
+    using SubscriptionEngine.Authentication;
     using SubscriptionEngine.Repositories;
 
     public class AccountHandler
@@ -15,10 +16,13 @@ namespace SubscriptionEngine.AccountManagement
 
         private IActivityLogRepository activityLogRepository;
 
-        public AccountHandler(IUserRepository userRepository, IActivityLogRepository activityLogRepository)
+        private ThirdPartyAuthenticator authenticator;
+
+        public AccountHandler(IUserRepository userRepository, IActivityLogRepository activityLogRepository, ThirdPartyAuthenticator authenticator)
         {
             this.userRepository = userRepository;
             this.activityLogRepository = activityLogRepository;
+            this.authenticator = authenticator;
         }
 
         public User Register(RegistrationRequest request)
@@ -41,7 +45,7 @@ namespace SubscriptionEngine.AccountManagement
             }
 
             User user = this.CreateUser(request);
-
+            this.authenticator.RegisterCredentials(request.Email, request.Password);
             this.userRepository.Add(user);
             this.RegisterActivity(user);
             return user;
