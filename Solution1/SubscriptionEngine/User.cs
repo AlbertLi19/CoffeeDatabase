@@ -28,5 +28,7 @@ namespace SubscriptionEngine
 
         public string PaymentInfo { get; }
 
+        public abstract UserRole Role { get; }
+
     }
 }

@@ -9,5 +9,7 @@ namespace SubscriptionEngine
         public SystemAdministrator(Guid id, string name, DateTime dob, string email, string address, string paymentInfo) : base(id, name, dob, email, address, paymentInfo)
         {
         }
+
+        public override UserRole Role => UserRole.SystemAdministrator;
     }
 }
