@@ -9,8 +9,10 @@ namespace SubscriptionEngine.Repositories
 
         public void Add(Subscription subscription);
 
-        public Subscription GetSubscriptionByID(Guid id);
+        public Subscription GetSubscriptionByID(Guid subscriptionID);
 
         List<Subscription> GetAll();
+
+        List<Subscription> GetByCustomerID(Guid customerID);
     }
 }

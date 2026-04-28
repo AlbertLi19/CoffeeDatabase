@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SubscriptionEngine.Subscriptions;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -6,16 +7,57 @@ namespace SubscriptionEngine
 {
     public class Subscription
     {
+        public Subscription(Guid customerID, Guid productID, CoffeeSelectionStrategy selectionStrategy, int bagSize, DeliveryFrequency deliveryFrequency)
+        {
+            this.ID = Guid.NewGuid();
+            this.CustomerID = customerID;
+            this.ProductID = productID;
+            this.SelectionStrategy = selectionStrategy;
+            this.BagSize = bagSize;
+            this.DeliveryFrequency = deliveryFrequency;
+            this.IsActive = true;
+            this.StartDate = DateTime.UtcNow;
+        }
+
         public Guid ID { get; }
 
-        public Guid UserID { get; }
+        public Guid CustomerID { get; }
 
-         public Guid? ProductID { get; private set; }
+        public Guid ProductID { get; private set; }
 
-        public int Size {  get; private set; }
+        public CoffeeSelectionStrategy SelectionStrategy { get; private set; }
 
-        public string DeliveryFrequency { get; private set; }
+        public int BagSize {  get; private set; }
 
-        public DateTime StartTime { get; private set; }
+        public DeliveryFrequency DeliveryFrequency { get; private set; }
+
+        public bool IsActive { get; private set; }
+
+        public DateTime StartDate { get; private set; }
+
+        public void ChangeSelectionStrategy(CoffeeSelectionStrategy newStrategy)
+        {
+            this.SelectionStrategy = newStrategy;
+        }
+
+        public void ChangeBagSize(int newBagSize)
+        {
+            this.BagSize = newBagSize;
+        }
+
+        public void ChangeDeliveryFrequency(DeliveryFrequency newFrequency)
+        {
+            this.DeliveryFrequency = newFrequency;
+        }
+
+        public void PauseSubscription()
+        {
+            this.IsActive = false;
+        }
+
+        public void ResumeSubscription()
+        {
+            this.IsActive = true;
+        }
     }
 }

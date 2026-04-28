@@ -29,5 +29,10 @@ namespace SubscriptionEngine.Repositories
         {
             return subscriptions;
         }
+
+        public List<Subscription> GetByCustomerID(Guid customerID)
+        {
+            return subscriptions.Where(s => s.CustomerID == customerID).ToList();
+        }
     }
 }
