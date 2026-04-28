@@ -12,20 +12,19 @@ namespace SubscriptionEngine
             this.UserID = UserID;
             this.UserEmail = userEmail;
             this.Activity = activity;
-            this.DateTime = dateTime;
+            this.Time = dateTime;
             this.Description = description;
         }
 
-        public Guid ID { get; }
+        public Guid ID { get; set; }
 
-        public Guid UserID { get; }
+        public Guid UserID { get; set; }
 
-        public string UserEmail { get; }
+        public string UserEmail { get; set; }
 
-        public string Activity { get; }
+        public string Activity { get; set; }
+        public DateTime Time { get; set; }
 
-        public DateTime DateTime { get; }
-
-        public string Description { get; }
+        public string Description { get; set; }
     }
 }

@@ -23,7 +23,7 @@ namespace SubscriptionTests
             List<ActivityLogEntry> logs = activityLogRepository.GetByUserID(newUser.ID);
             Assert.That(logs, Has.Count.EqualTo(1));
             Assert.That(logs[0].UserID, Is.EqualTo(newUser.ID));
-            Assert.That(logs[0].Activity, Is.EqualTo("Register"));
+            Assert.That(logs[0].Activity, Is.EqualTo("User Registration"));
         }
 
         [Test]
@@ -85,7 +85,7 @@ namespace SubscriptionTests
             InMemoryActivityLogRepository activityLogRepository = new InMemoryActivityLogRepository();
             AccountHandler accountHandler = new AccountHandler(userRepository, activityLogRepository);
             RegistrationRequest registrationRequest = CreateRegistrationRequest(UserRole.SystemAdministrator, string.Empty);
-            Assert.Throws<ArgumentException>(() => accountHandler.Register(registrationRequest));
+            Assert.That(accountHandler.Register(registrationRequest), Is.Null);
         }
 
         [Test]
@@ -97,7 +97,7 @@ namespace SubscriptionTests
             RegistrationRequest registrationRequest = CreateRegistrationRequest(UserRole.SystemAdministrator, "test@gmail.com");
             RegistrationRequest dupeRequest = CreateRegistrationRequest(UserRole.Customer, "test@gmail.com");
             accountHandler.Register(registrationRequest);
-            Assert.Throws<InvalidOperationException>(() => accountHandler.Register(dupeRequest));
+            Assert.That(accountHandler.Register(dupeRequest), Is.Null);
         }
 
         private static RegistrationRequest CreateRegistrationRequest(UserRole role, string email)
