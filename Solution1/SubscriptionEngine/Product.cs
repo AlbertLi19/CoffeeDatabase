@@ -8,10 +8,14 @@ namespace SubscriptionEngine
     {
         public Guid ID { get;}
 
-        public string name;
+        public Guid SupplierGuid { get;}
 
-        public double pricePerSize;
+        public string Name { get; private set; }
 
-
+        public Product(string name) {
+            this.ID = Guid.NewGuid();
+            this.SupplierGuid = Guid.NewGuid();
+            this.Name = name;
+        }
     }
 }
