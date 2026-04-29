@@ -29,5 +29,11 @@ namespace SubscriptionUI
             ModifySubscriptionForm subscriptionForm = new ModifySubscriptionForm(applicationContext);
             subscriptionForm.ShowDialog();
         }
+
+        private void ShowLogsButton_Click(object sender, EventArgs e)
+        {
+            CustomerActivityLogForm customerActivityLogForm = new CustomerActivityLogForm(applicationContext);
+            customerActivityLogForm.ShowDialog();
+        }
     }
 }

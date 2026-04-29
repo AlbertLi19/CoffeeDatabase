@@ -31,6 +31,7 @@
             CustomerDashboardLabel = new Label();
             AddSubscriptionButton = new Button();
             ModifySubscriptionButton = new Button();
+            ShowLogsButton = new Button();
             SuspendLayout();
             // 
             // CustomerDashboardLabel
@@ -62,10 +63,21 @@
             ModifySubscriptionButton.UseVisualStyleBackColor = true;
             ModifySubscriptionButton.Click += ModifySubscriptionButton_Click;
             // 
+            // ShowLogsButton
+            // 
+            ShowLogsButton.Location = new Point(221, 348);
+            ShowLogsButton.Name = "ShowLogsButton";
+            ShowLogsButton.Size = new Size(344, 164);
+            ShowLogsButton.TabIndex = 3;
+            ShowLogsButton.Text = "Show User Activity Logs";
+            ShowLogsButton.UseVisualStyleBackColor = true;
+            ShowLogsButton.Click += ShowLogsButton_Click;
+            // 
             // CustomerDashboardControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(ShowLogsButton);
             Controls.Add(ModifySubscriptionButton);
             Controls.Add(AddSubscriptionButton);
             Controls.Add(CustomerDashboardLabel);
@@ -80,5 +92,6 @@
         private Label CustomerDashboardLabel;
         private Button AddSubscriptionButton;
         private Button ModifySubscriptionButton;
+        private Button ShowLogsButton;
     }
 }
