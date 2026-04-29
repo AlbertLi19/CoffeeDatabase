@@ -30,6 +30,7 @@
         {
             CustomerDashboardLabel = new Label();
             AddSubscriptionButton = new Button();
+            ModifySubscriptionButton = new Button();
             SuspendLayout();
             // 
             // CustomerDashboardLabel
@@ -51,10 +52,21 @@
             AddSubscriptionButton.UseVisualStyleBackColor = true;
             AddSubscriptionButton.Click += AddSubscriptionButton_Click;
             // 
+            // ModifySubscriptionButton
+            // 
+            ModifySubscriptionButton.Location = new Point(402, 145);
+            ModifySubscriptionButton.Name = "ModifySubscriptionButton";
+            ModifySubscriptionButton.Size = new Size(354, 138);
+            ModifySubscriptionButton.TabIndex = 2;
+            ModifySubscriptionButton.Text = "Modify Subscription";
+            ModifySubscriptionButton.UseVisualStyleBackColor = true;
+            ModifySubscriptionButton.Click += ModifySubscriptionButton_Click;
+            // 
             // CustomerDashboardControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(ModifySubscriptionButton);
             Controls.Add(AddSubscriptionButton);
             Controls.Add(CustomerDashboardLabel);
             Name = "CustomerDashboardControl";
@@ -67,5 +79,6 @@
 
         private Label CustomerDashboardLabel;
         private Button AddSubscriptionButton;
+        private Button ModifySubscriptionButton;
     }
 }

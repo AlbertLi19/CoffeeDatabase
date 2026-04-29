@@ -32,6 +32,8 @@ namespace SubscriptionEngine
 
         public DateTime StartDate { get; private set; }
 
+        public string GetDetails => $"Customer ID: {CustomerID}, Selection Strategy: {SelectionStrategy}, Bag Size: {BagSize}oz, Delivery Frequency: {DeliveryFrequency}, Is Active: {IsActive}, Start Date: {StartDate.ToShortDateString()}";
+
         public void ChangeSelectionStrategy(CoffeeSelectionStrategy newStrategy)
         {
             this.SelectionStrategy = newStrategy;

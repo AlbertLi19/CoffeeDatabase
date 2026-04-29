@@ -1,0 +1,113 @@
+﻿using SubscriptionEngine;
+using SubscriptionEngine.Subscriptions;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Text;
+using System.Windows.Forms;
+
+namespace SubscriptionUI
+{
+    public partial class ModifySubscriptionForm : Form
+    {
+        private WinFormsApplicationContext applicationContext;
+
+        private List<Subscription> subscriptions = new List<Subscription>();
+
+        public ModifySubscriptionForm(WinFormsApplicationContext applicationContext)
+        {
+            this.applicationContext = applicationContext;
+            InitializeComponent();
+            this.LoadFormData();
+        }
+
+        private void LoadFormData()
+        {
+            User user = applicationContext.CurrentUser;
+            if (user == null)
+            {
+                MessageBox.Show("No user logged in. Please log in to modify a subscription.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                this.Close();
+                return;
+            }
+
+            subscriptions = applicationContext.SubscriptionHandler.GetSubscriptionsForUser(user);
+            SubscriptionComboBox.DataSource = subscriptions;
+            SubscriptionComboBox.DisplayMember = "GetDetails";
+            SubscriptionComboBox.ValueMember = "GetDetails";
+
+            this.SelectionStrategyComboBox.DataSource = Enum.GetValues(typeof(CoffeeSelectionStrategy));
+
+            this.DeliveryFrequencyComboBox.DataSource = Enum.GetValues(typeof(DeliveryFrequency));
+        }
+
+        private void ModifySubscriptionButton_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                User user = applicationContext.CurrentUser;
+                if (user == null)
+                {
+                    throw new Exception("No user logged in. Please log in to modify a subscription.");
+                }
+
+                Subscription selectedSubscription = (Subscription)SubscriptionComboBox.SelectedItem;
+
+                if (selectedSubscription == null)
+                {
+                    throw new Exception("No subscription selected. Please select a subscription to modify.");
+                }
+
+                if (!int.TryParse(BagSizeTextBox.Text, out int bagSize))
+                {
+                    throw new Exception("Invalid bag size. Please enter a valid number.");
+                }
+
+                ModifySubscription request = new ModifySubscription()
+                {
+                    SubscriptionID = selectedSubscription.ID,
+                    CoffeeSelectionStrategy = (CoffeeSelectionStrategy)SelectionStrategyComboBox.SelectedItem,
+                    BagSize = bagSize,
+                    DeliveryFrequency = (DeliveryFrequency)DeliveryFrequencyComboBox.SelectedItem,
+                    IsActive = SubscriptionActiveCheckBox.Checked
+                };
+
+                this.applicationContext.SubscriptionHandler.ModifySubscription(user, request);
+
+                MessageBox.Show("Subscription modified", "Subscription modified", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                this.LoadFormData();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void SubscriptionComboBox_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            this.LoadSubscription();
+        }
+
+        private void LoadSubscription()
+        {
+            Subscription selectedSubscription = (Subscription)SubscriptionComboBox.SelectedItem;
+            if (selectedSubscription != null)
+            {
+                this.SelectionStrategyComboBox.SelectedItem = selectedSubscription.SelectionStrategy;
+                this.BagSizeTextBox.Text = selectedSubscription.BagSize.ToString();
+                this.DeliveryFrequencyComboBox.SelectedItem = selectedSubscription.DeliveryFrequency;
+                if (selectedSubscription.IsActive)
+                {
+                    this.SubscriptionActiveCheckBox.Checked = true;
+                }
+                else
+                {
+                    this.SubscriptionActiveCheckBox.Checked = false;
+                }
+            }
+        }
+    }
+}

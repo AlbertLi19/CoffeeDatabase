@@ -23,5 +23,11 @@ namespace SubscriptionUI
             AddSubscriptionForm subscriptionForm = new AddSubscriptionForm(applicationContext);
             subscriptionForm.ShowDialog();
         }
+
+        private void ModifySubscriptionButton_Click(object sender, EventArgs e)
+        {
+            ModifySubscriptionForm subscriptionForm = new ModifySubscriptionForm(applicationContext);
+            subscriptionForm.ShowDialog();
+        }
     }
 }

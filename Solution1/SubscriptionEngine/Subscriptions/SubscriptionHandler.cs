@@ -74,22 +74,42 @@ namespace SubscriptionEngine.Subscriptions
                 throw new Exception("users can only modify their own subscriptions");
             }
 
-            subscription.ChangeSelectionStrategy(modifySubscription.CoffeeSelectionStrategy);
+            StringBuilder sb = new StringBuilder();
 
-            subscription.ChangeBagSize(modifySubscription.BagSize);
+            if (subscription.SelectionStrategy != modifySubscription.CoffeeSelectionStrategy)
+            {
+                sb.AppendLine($"Selection Strategy changed from {subscription.SelectionStrategy} to {modifySubscription.CoffeeSelectionStrategy}");
 
-            subscription.ChangeDeliveryFrequency(modifySubscription.DeliveryFrequency);
+                subscription.ChangeSelectionStrategy(modifySubscription.CoffeeSelectionStrategy);
+            }
+
+            if (subscription.BagSize != modifySubscription.BagSize)
+            {
+                sb.AppendLine($"Bag Size changed from {subscription.BagSize} to {modifySubscription.BagSize}");
+
+
+                subscription.ChangeBagSize(modifySubscription.BagSize);
+            }
+
+            if (subscription.DeliveryFrequency != modifySubscription.DeliveryFrequency)
+            {
+                sb.AppendLine($"Delivery Frequency changed from {subscription.DeliveryFrequency} to {modifySubscription.DeliveryFrequency}");
+
+                subscription.ChangeDeliveryFrequency(modifySubscription.DeliveryFrequency);
+            }
 
             if (modifySubscription.IsActive && !subscription.IsActive)
             {
+                sb.AppendLine("Subscription resumed");
                 subscription.ResumeSubscription();
             }
             else if (!modifySubscription.IsActive && subscription.IsActive)
             {
+                sb.AppendLine("SubscriptionPaused");
                 subscription.PauseSubscription();
             }
 
-            this.AddLog(user, "Subscription Modified", $"Modified Subscription with ID: {subscription.ID}");
+            this.AddLog(user, "Subscription Modified", $"Modified Subscription with ID: {subscription.ID}\n{sb.ToString()}");
 
             return subscription;
         }
@@ -149,6 +169,21 @@ namespace SubscriptionEngine.Subscriptions
             {
                 throw new Exception("invalid delivery frequency");
             }
+        }
+
+        public List<Subscription> GetSubscriptionsForUser(User user)
+        {
+            if (user == null)
+            {
+                throw new Exception("user cannot be null");
+            }
+
+            if (user.Role != UserRole.Customer)
+            {
+                throw new Exception("only customers have subscriptions");
+            }
+
+            return subscriptionRepository.GetByCustomerID(user.ID);
         }
     }
 }
