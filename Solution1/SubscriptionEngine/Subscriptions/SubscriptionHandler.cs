@@ -49,9 +49,72 @@ namespace SubscriptionEngine.Subscriptions
             return subscription;
         }
 
-        public void ModifySubscription(User user, ModifySubscription modifySubscription)
+        public Subscription ModifySubscription(User user, ModifySubscription modifySubscription)
         {
-            throw new NotImplementedException();
+            if (user == null)
+            {
+                throw new Exception("user cannot be null");
+            }
+
+            if (modifySubscription == null)
+            {
+                throw new Exception("modifySubscription cannot be null");
+            }
+
+            if (user.Role != UserRole.Customer)
+            {
+                throw new Exception("only customers can modify subscriptions");
+            }
+
+            ValidateModifySubscription(modifySubscription);
+
+            Subscription subscription = subscriptionRepository.GetBySubscriptionID(modifySubscription.SubscriptionID);
+            if (user.ID != subscription.CustomerID)
+            {
+                throw new Exception("users can only modify their own subscriptions");
+            }
+
+            subscription.ChangeSelectionStrategy(modifySubscription.CoffeeSelectionStrategy);
+
+            subscription.ChangeBagSize(modifySubscription.BagSize);
+
+            subscription.ChangeDeliveryFrequency(modifySubscription.DeliveryFrequency);
+
+            if (modifySubscription.IsActive && !subscription.IsActive)
+            {
+                subscription.ResumeSubscription();
+            }
+            else if (!modifySubscription.IsActive && subscription.IsActive)
+            {
+                subscription.PauseSubscription();
+            }
+
+            this.AddLog(user, "Subscription Modified", $"Modified Subscription with ID: {subscription.ID}");
+
+            return subscription;
+        }
+
+        private void ValidateModifySubscription(ModifySubscription modifySubscription)
+        {
+            if (modifySubscription.SubscriptionID == Guid.Empty)
+            {
+                throw new Exception("subscription ID cannot be empty");
+            }
+
+            if (!Enum.IsDefined(typeof(CoffeeSelectionStrategy), modifySubscription.CoffeeSelectionStrategy))
+            {
+                throw new Exception("invalid selection strategy");
+            }
+
+            if (modifySubscription.BagSize <= 0)
+            {
+                throw new Exception("bag size must be greater than 0");
+            }
+
+            if (!Enum.IsDefined(typeof(DeliveryFrequency), modifySubscription.DeliveryFrequency))
+            {
+                throw new Exception("invalid delivery frequency");
+            }
         }
 
         private void AddLog(User user, string activity, string description)

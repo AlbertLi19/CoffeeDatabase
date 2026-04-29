@@ -93,7 +93,6 @@ namespace SubscriptionTests
         private Supplier CreateSupplier()
         {
             return new Supplier(
-                Guid.NewGuid(),
                 "Supplier",
                 new DateTime(2000, 1, 1),
                 "test@gmail.com",
@@ -104,7 +103,6 @@ namespace SubscriptionTests
         private Customer CreateCustomer()
         {
             return new Customer(
-                Guid.NewGuid(),
                 "Customer",
                 new DateTime(2000, 1, 1),
                 "test2@gmail.com",
