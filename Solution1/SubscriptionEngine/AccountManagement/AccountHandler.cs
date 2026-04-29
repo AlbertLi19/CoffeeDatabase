@@ -67,13 +67,12 @@ namespace SubscriptionEngine.AccountManagement
 
         private User CreateUser(RegistrationRequest request)
         {
-            Guid newUserID = Guid.NewGuid();
 
             return request.Role switch             {
-                UserRole.Customer => new Customer(newUserID, request.Name, request.DateOfBirth, request.Email, request.ShippingAddress, request.PaymentInformation),
-                UserRole.SystemAdministrator => new SystemAdministrator(newUserID, request.Name, request.DateOfBirth, request.Email, request.ShippingAddress, request.PaymentInformation),
-                UserRole.Supplier => new Supplier(newUserID, request.Name, request.DateOfBirth, request.Email, request.ShippingAddress, request.PaymentInformation),
-                UserRole.SubscriptionManager => new SubscriptionManager(newUserID, request.Name, request.DateOfBirth, request.Email, request.ShippingAddress, request.PaymentInformation),
+                UserRole.Customer => new Customer(request.Name, request.DateOfBirth, request.Email, request.ShippingAddress, request.PaymentInformation),
+                UserRole.SystemAdministrator => new SystemAdministrator(request.Name, request.DateOfBirth, request.Email, request.ShippingAddress, request.PaymentInformation),
+                UserRole.Supplier => new Supplier(request.Name, request.DateOfBirth, request.Email, request.ShippingAddress, request.PaymentInformation),
+                UserRole.SubscriptionManager => new SubscriptionManager(request.Name, request.DateOfBirth, request.Email, request.ShippingAddress, request.PaymentInformation),
                 _ => null,
             };
         }

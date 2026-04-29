@@ -8,10 +8,12 @@ namespace SubscriptionEngine.Subscriptions
     {
         public Guid SubscriptionID { get; set; }
 
-        public CoffeeSelectionStrategy SelectionStrategy { get; set; }
+        public CoffeeSelectionStrategy CoffeeSelectionStrategy { get; set; }
 
         public int BagSize { get; set; }
 
         public DeliveryFrequency DeliveryFrequency { get; set; }
+
+        public bool IsActive { get; set; }
     }
 }

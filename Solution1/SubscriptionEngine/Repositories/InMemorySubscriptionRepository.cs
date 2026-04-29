@@ -13,7 +13,7 @@ namespace SubscriptionEngine.Repositories
             subscriptions.Add(subscription);
         }
 
-        public Subscription GetSubscriptionByID(Guid id)
+        public Subscription GetBySubscriptionID(Guid id)
         {
             try
             {

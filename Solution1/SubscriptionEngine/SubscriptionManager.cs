@@ -6,7 +6,7 @@ namespace SubscriptionEngine
 {
     public class SubscriptionManager : User
     {
-        public SubscriptionManager(Guid id, string name, DateTime dob, string email, string address, string paymentInfo) : base(id, name, dob, email, address, paymentInfo)
+        public SubscriptionManager(string name, DateTime dob, string email, string address, string paymentInfo) : base(name, dob, email, address, paymentInfo)
         {
         }
 

@@ -33,8 +33,8 @@ namespace SubscriptionTests
             activityLogRepository = new InMemoryActivityLogRepository();
             productRepository = new InMemoryProductRepository();
             subscriptionHandler = new SubscriptionHandler(subscriptionRepository, activityLogRepository, productRepository);
-            customer = new Customer(Guid.NewGuid(), "Test Customer", new DateTime(2000, 1, 1), "test@example.com", "address", "paymentinfo");
-            supplier = new Supplier(Guid.NewGuid(), "Test Supplier", new DateTime(2000, 1, 1), "supplier@example.com", "address", "paymentinfo");
+            customer = new Customer("Test Customer", new DateTime(2000, 1, 1), "test@example.com", "address", "paymentinfo");
+            supplier = new Supplier("Test Supplier", new DateTime(2000, 1, 1), "supplier@example.com", "address", "paymentinfo");
 
             coffeeProduct = new CoffeeProduct(supplier.ID, "Test Coffee", "Origin", SubscriptionEngine.Products.RoastType.Medium, new List<string> { "Nutty", "Hazelnut"}, new List<int> { 16, 24 }, 15.5);
             request = new AddSubscription
@@ -77,12 +77,57 @@ namespace SubscriptionTests
         public void NormalCaseModifySubscription()
         {
             Subscription subscription = subscriptionHandler.CreateSubscription(customer, request);
-            Assert.That(subscription, Is.Not.Null);
-            Assert.That(subscription.CustomerID, Is.EqualTo(customer.ID));
-            Assert.That(subscription.SelectionStrategy, Is.EqualTo(CoffeeSelectionStrategy.Recommendation));
-            Assert.That(subscription.BagSize, Is.EqualTo(16));
-            Assert.That(subscription.DeliveryFrequency, Is.EqualTo(DeliveryFrequency.Monthly));
-            Assert.That(subscription.IsActive, Is.True);
+            ModifySubscription modifySubscription = new ModifySubscription
+            {
+                SubscriptionID = subscription.ID,
+                CoffeeSelectionStrategy = CoffeeSelectionStrategy.Mix,
+                BagSize = 24,
+                DeliveryFrequency = DeliveryFrequency.Biweekly,
+                IsActive = false,
+            };
+            subscriptionHandler.ModifySubscription(customer, modifySubscription);
+            Subscription modifiedSubscription = subscriptionRepository.GetBySubscriptionID(subscription.ID);
+            Assert.That(modifiedSubscription, Is.Not.Null);
+            Assert.That(modifiedSubscription.ID, Is.EqualTo(subscription.ID));
+            Assert.That(modifiedSubscription.CustomerID, Is.EqualTo(customer.ID));
+            Assert.That(modifiedSubscription.SelectionStrategy, Is.EqualTo(CoffeeSelectionStrategy.Mix));
+            Assert.That(modifiedSubscription.BagSize, Is.EqualTo(24));
+            Assert.That(modifiedSubscription.DeliveryFrequency, Is.EqualTo(DeliveryFrequency.Biweekly));
+            Assert.That(modifiedSubscription.IsActive, Is.False);
+        }
+
+        [Test]
+        public void ExceptionalCaseOtherUserModifySubscription()
+        {
+            Subscription subscription = subscriptionHandler.CreateSubscription(customer, request);
+            ModifySubscription modifySubscription = new ModifySubscription
+            {
+                SubscriptionID = subscription.ID,
+                CoffeeSelectionStrategy = CoffeeSelectionStrategy.Mix,
+                BagSize = 24,
+                DeliveryFrequency = DeliveryFrequency.Biweekly,
+                IsActive = false,
+            };
+            Customer otherCustomer = new Customer("Other Customer", new DateTime(2000, 1, 1), "other@example.com", "fakeaddress", "fakecard");
+            Assert.Throws<Exception>(() => subscriptionHandler.ModifySubscription(otherCustomer, modifySubscription));
+        }
+
+        [Test]
+        public void NormalCaseModifySubscriptionActivityLog()
+        {
+            Subscription subscription = subscriptionHandler.CreateSubscription(customer, request);
+            ModifySubscription modifySubscription = new ModifySubscription
+            {
+                SubscriptionID = subscription.ID,
+                CoffeeSelectionStrategy = CoffeeSelectionStrategy.Mix,
+                BagSize = 24,
+                DeliveryFrequency = DeliveryFrequency.Biweekly,
+                IsActive = false,
+            };
+            subscriptionHandler.ModifySubscription(customer, modifySubscription);
+            List<ActivityLogEntry> logs = activityLogRepository.GetByUserID(customer.ID);
+            Assert.That(logs.Count, Is.EqualTo(2));
+            Assert.That(logs[1].Activity, Is.EqualTo("Subscription Modified"));
         }
     }
 }

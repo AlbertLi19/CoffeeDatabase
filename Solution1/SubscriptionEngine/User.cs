@@ -6,9 +6,9 @@ namespace SubscriptionEngine
 {
     public abstract class User
     {
-        protected User(Guid id, string name, DateTime dob, string email, string address, string paymentInfo)
+        protected User(string name, DateTime dob, string email, string address, string paymentInfo)
         {
-            ID = id;
+            ID = Guid.NewGuid();
             Name = name;
             Dob = dob;
             Email = email;
