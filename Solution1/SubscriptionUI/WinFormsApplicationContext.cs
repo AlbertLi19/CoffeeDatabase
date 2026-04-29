@@ -12,12 +12,13 @@ namespace SubscriptionUI
 {
     public class WinFormsApplicationContext
     {
-        public WinFormsApplicationContext(AccountHandler accountHandler, AuthenticationHandler authenticationHandler, ProductHandler productHandler, SubscriptionHandler subscriptionHandler)
+        public WinFormsApplicationContext(AccountHandler accountHandler, AuthenticationHandler authenticationHandler, ProductHandler productHandler, SubscriptionHandler subscriptionHandler, ActivityLogHandler activityLogHandler)
         {
             this.AccountHandler = accountHandler;
             this.AuthenticationHandler = authenticationHandler;
             this.ProductHandler = productHandler;
             this.SubscriptionHandler = subscriptionHandler;
+            this.ActivityLogHandler = activityLogHandler;
         }
 
         public SubscriptionHandler SubscriptionHandler { get; }
@@ -29,5 +30,7 @@ namespace SubscriptionUI
         public ProductHandler ProductHandler { get; }
 
         public User? CurrentUser { get; set; }
+
+        public ActivityLogHandler ActivityLogHandler { get; set; }
     }
 }

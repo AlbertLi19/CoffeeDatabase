@@ -1,3 +1,4 @@
+using SubscriptionEngine;
 using SubscriptionEngine.AccountManagement;
 using SubscriptionEngine.Authentication;
 using SubscriptionEngine.Products;
@@ -32,8 +33,9 @@ namespace SubscriptionUI
             AccountHandler accountHandler = new AccountHandler(userRepository, activityLogRepository, authenticator);
             ProductHandler productHandler = new ProductHandler(productRepository, activityLogRepository);
             SubscriptionHandler subscriptionHandler = new SubscriptionHandler(subscriptionRepository, activityLogRepository, productRepository);
+            ActivityLogHandler activityLogHandler = new ActivityLogHandler(activityLogRepository);
 
-            return new WinFormsApplicationContext(accountHandler, authenticationHandler, productHandler, subscriptionHandler);
+            return new WinFormsApplicationContext(accountHandler, authenticationHandler, productHandler, subscriptionHandler, activityLogHandler);
         }
     }
 }
