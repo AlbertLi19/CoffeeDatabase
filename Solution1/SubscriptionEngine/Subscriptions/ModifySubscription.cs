@@ -6,5 +6,12 @@ namespace SubscriptionEngine.Subscriptions
 {
     public class ModifySubscription
     {
+        public Guid SubscriptionID { get; set; }
+
+        public CoffeeSelectionStrategy SelectionStrategy { get; set; }
+
+        public int BagSize { get; set; }
+
+        public DeliveryFrequency DeliveryFrequency { get; set; }
     }
 }

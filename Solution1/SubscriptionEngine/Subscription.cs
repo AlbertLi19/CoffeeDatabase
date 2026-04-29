@@ -7,11 +7,10 @@ namespace SubscriptionEngine
 {
     public class Subscription
     {
-        public Subscription(Guid customerID, Guid productID, CoffeeSelectionStrategy selectionStrategy, int bagSize, DeliveryFrequency deliveryFrequency, DateTime startDate)
+        public Subscription(Guid customerID, CoffeeSelectionStrategy selectionStrategy, int bagSize, DeliveryFrequency deliveryFrequency, DateTime startDate)
         {
             this.ID = Guid.NewGuid();
             this.CustomerID = customerID;
-            this.ProductID = productID;
             this.SelectionStrategy = selectionStrategy;
             this.BagSize = bagSize;
             this.DeliveryFrequency = deliveryFrequency;
@@ -22,8 +21,6 @@ namespace SubscriptionEngine
         public Guid ID { get; }
 
         public Guid CustomerID { get; }
-
-        public Guid ProductID { get; private set; }
 
         public CoffeeSelectionStrategy SelectionStrategy { get; private set; }
 

@@ -6,7 +6,6 @@ namespace SubscriptionEngine.Subscriptions
 {
     public class AddSubscription
     {
-        public Guid ProductID { get; set; }
 
         public CoffeeSelectionStrategy SelectionStrategy { get; set; }
 

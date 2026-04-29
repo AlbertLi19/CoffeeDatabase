@@ -40,7 +40,6 @@ namespace SubscriptionEngine.Subscriptions
             this.ValidateCreateSubscription(request);
             Subscription subscription = new Subscription(
                 user.ID,
-                request.ProductID,
                 request.SelectionStrategy,
                 request.BagSize,
                 request.DeliveryFrequency,
@@ -48,6 +47,11 @@ namespace SubscriptionEngine.Subscriptions
             subscriptionRepository.Add(subscription);
             this.AddLog(user, "Subscription Created", $"Added Subscription");
             return subscription;
+        }
+
+        public void ModifySubscription(User user, ModifySubscription modifySubscription)
+        {
+            throw new NotImplementedException();
         }
 
         private void AddLog(User user, string activity, string description)
