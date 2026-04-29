@@ -39,18 +39,49 @@ namespace SubscriptionEngine.Subscriptions
 
             this.ValidateCreateSubscription(request);
             Subscription subscription = new Subscription(
-                Guid.NewGuid,
                 user.ID,
                 request.ProductID,
                 request.SelectionStrategy,
                 request.BagSize,
                 request.DeliveryFrequency,
                 request.StartDate);
+            subscriptionRepository.Add(subscription);
+            this.AddLog(user, "Subscription Created", $"Added Subscription");
+            return subscription;
+        }
+
+        private void AddLog(User user, string activity, string description)
+        {
+            ActivityLogEntry logEntry = new ActivityLogEntry(Guid.NewGuid(), user.ID, user.Email, activity, DateTime.Now, description);
+            this.activityLogRepository.Add(logEntry);
         }
 
         private void ValidateCreateSubscription(AddSubscription request)
         {
-            throw new NotImplementedException();
+            if (request == null)
+            {
+                throw new Exception("request cannot be null");
+            }
+
+            if (request.StartDate < DateTime.Today)
+            {
+                throw new Exception("start date cannot be in the past");
+            }
+
+            if (request.BagSize <= 0)
+            {
+                throw new Exception("bag size must be greater than 0");
+            }
+
+            if (!Enum.IsDefined(typeof(CoffeeSelectionStrategy), request.SelectionStrategy))
+            {
+                throw new Exception("invalid selection strategy");
+            }
+
+            if (!Enum.IsDefined(typeof(DeliveryFrequency), request.DeliveryFrequency))
+            {
+                throw new Exception("invalid delivery frequency");
+            }
         }
     }
 }
