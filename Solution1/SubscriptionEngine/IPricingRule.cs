@@ -6,5 +6,8 @@ namespace SubscriptionEngine
 {
     public interface IPricingRule
     {
+        string Name { get; }
+
+        double ApplyDiscount(double originalPrice, User user, DateTime dateTime);
     }
 }
