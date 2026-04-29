@@ -18,5 +18,10 @@ namespace SubscriptionUI
             InitializeComponent();
         }
 
+        private void AddSubscriptionButton_Click(object sender, EventArgs e)
+        {
+            AddSubscriptionForm subscriptionForm = new AddSubscriptionForm(applicationContext);
+            subscriptionForm.ShowDialog();
+        }
     }
 }

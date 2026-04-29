@@ -49,7 +49,7 @@ namespace SubscriptionTests
         [Test]
         public void NormalCaseAddSubscription()
         {
-            Subscription subscription = subscriptionHandler.CreateSubscription(customer, request);
+            Subscription subscription = subscriptionHandler.AddSubscription(customer, request);
             Assert.That(subscription, Is.Not.Null);
             Assert.That(subscription.CustomerID, Is.EqualTo(customer.ID));
             Assert.That(subscription.SelectionStrategy, Is.EqualTo(CoffeeSelectionStrategy.Recommendation));
@@ -61,13 +61,13 @@ namespace SubscriptionTests
         [Test]
         public void ExceptionalCaseSupplierAddSubscription()
         {
-            Assert.Throws<Exception>(() => subscriptionHandler.CreateSubscription(supplier, request));
+            Assert.Throws<Exception>(() => subscriptionHandler.AddSubscription(supplier, request));
         }
 
         [Test]
         public void NormalCaseAddSubscriptionActivityLog()
         {
-            Subscription subscription = subscriptionHandler.CreateSubscription(customer, request);
+            Subscription subscription = subscriptionHandler.AddSubscription(customer, request);
             List<ActivityLogEntry> logs = activityLogRepository.GetByUserID(customer.ID);
             Assert.That(logs.Count, Is.EqualTo(1));
             Assert.That(logs[0].Activity, Is.EqualTo("Subscription Created"));
@@ -76,7 +76,7 @@ namespace SubscriptionTests
         [Test]
         public void NormalCaseModifySubscription()
         {
-            Subscription subscription = subscriptionHandler.CreateSubscription(customer, request);
+            Subscription subscription = subscriptionHandler.AddSubscription(customer, request);
             ModifySubscription modifySubscription = new ModifySubscription
             {
                 SubscriptionID = subscription.ID,
@@ -99,7 +99,7 @@ namespace SubscriptionTests
         [Test]
         public void ExceptionalCaseOtherUserModifySubscription()
         {
-            Subscription subscription = subscriptionHandler.CreateSubscription(customer, request);
+            Subscription subscription = subscriptionHandler.AddSubscription(customer, request);
             ModifySubscription modifySubscription = new ModifySubscription
             {
                 SubscriptionID = subscription.ID,
@@ -115,7 +115,7 @@ namespace SubscriptionTests
         [Test]
         public void NormalCaseModifySubscriptionActivityLog()
         {
-            Subscription subscription = subscriptionHandler.CreateSubscription(customer, request);
+            Subscription subscription = subscriptionHandler.AddSubscription(customer, request);
             ModifySubscription modifySubscription = new ModifySubscription
             {
                 SubscriptionID = subscription.ID,

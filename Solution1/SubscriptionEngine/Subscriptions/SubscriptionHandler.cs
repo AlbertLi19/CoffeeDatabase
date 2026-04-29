@@ -20,7 +20,7 @@ namespace SubscriptionEngine.Subscriptions
             this.productRepository = productRepository;
         }
 
-        public Subscription CreateSubscription(User user, AddSubscription request)
+        public Subscription AddSubscription(User user, AddSubscription request)
         {
             if (user == null)
             {
@@ -37,7 +37,7 @@ namespace SubscriptionEngine.Subscriptions
                 throw new Exception("only customers can create subscriptions");
             }
 
-            this.ValidateCreateSubscription(request);
+            this.ValidateAddSubscription(request);
             Subscription subscription = new Subscription(
                 user.ID,
                 request.SelectionStrategy,
@@ -123,7 +123,7 @@ namespace SubscriptionEngine.Subscriptions
             this.activityLogRepository.Add(logEntry);
         }
 
-        private void ValidateCreateSubscription(AddSubscription request)
+        private void ValidateAddSubscription(AddSubscription request)
         {
             if (request == null)
             {

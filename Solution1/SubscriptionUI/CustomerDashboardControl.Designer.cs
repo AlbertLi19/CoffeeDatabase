@@ -29,6 +29,7 @@
         private void InitializeComponent()
         {
             CustomerDashboardLabel = new Label();
+            AddSubscriptionButton = new Button();
             SuspendLayout();
             // 
             // CustomerDashboardLabel
@@ -40,10 +41,21 @@
             CustomerDashboardLabel.TabIndex = 0;
             CustomerDashboardLabel.Text = "Customer Dashboard";
             // 
+            // AddSubscriptionButton
+            // 
+            AddSubscriptionButton.Location = new Point(62, 141);
+            AddSubscriptionButton.Name = "AddSubscriptionButton";
+            AddSubscriptionButton.Size = new Size(278, 140);
+            AddSubscriptionButton.TabIndex = 1;
+            AddSubscriptionButton.Text = "Add Subscription";
+            AddSubscriptionButton.UseVisualStyleBackColor = true;
+            AddSubscriptionButton.Click += AddSubscriptionButton_Click;
+            // 
             // CustomerDashboardControl
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
+            Controls.Add(AddSubscriptionButton);
             Controls.Add(CustomerDashboardLabel);
             Name = "CustomerDashboardControl";
             Size = new Size(975, 578);
@@ -54,5 +66,6 @@
         #endregion
 
         private Label CustomerDashboardLabel;
+        private Button AddSubscriptionButton;
     }
 }
