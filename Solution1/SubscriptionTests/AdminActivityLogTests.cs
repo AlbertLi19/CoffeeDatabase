@@ -1,0 +1,55 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using NUnit.Framework;
+using SubscriptionEngine;
+using SubscriptionEngine.Repositories;
+
+namespace SubscriptionTests
+{
+    public class AdminActivityLogTests
+    {
+        private InMemoryActivityLogRepository activityLogRepository;
+
+        private ActivityLogHandler activityLogHandler;
+
+        private SystemAdministrator systemAdministrator;
+
+        private Customer customer;
+
+        private Supplier supplier;
+
+        [SetUp]
+        public void Setup()
+        {
+            activityLogRepository = new InMemoryActivityLogRepository();
+            activityLogHandler = new ActivityLogHandler(activityLogRepository);
+            systemAdministrator = new SystemAdministrator("System Administrator", new DateTime(2000, 1, 1), "systemadministrator@gmail.com", "fakeaddress", "fakecard");
+            customer = new Customer("Customer", new DateTime(2000, 1, 1), "customer@gmail.com", "fakeaddress", "fakecard");
+            supplier = new Supplier("Supplier", new DateTime(2000, 1, 1), "supplier@gmail.com", "fakeaddress", "fakecard");
+        }
+
+        [Test]
+        public void NormalCaseAdminViewAll()
+        {
+            activityLogRepository.Add(new ActivityLogEntry(
+                Guid.NewGuid(),
+                customer.ID,
+                customer.Email,
+                "Create Subscription",
+                DateTime.Now,
+                "Customer created subscription."));
+
+            activityLogRepository.Add(new ActivityLogEntry(
+                Guid.NewGuid(),
+                supplier.ID,
+                supplier.Email,
+                "Add CoffeeProduct",
+                DateTime.Now,
+                "Added Coffee Product."));
+
+            List<ActivityLogEntry> logs = activityLogRepository.GetAll();
+            Assert.That(logs.Count, Is.EqualTo(2));
+        }
+    }
+}
