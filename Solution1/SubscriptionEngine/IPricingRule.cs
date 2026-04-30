@@ -8,6 +8,8 @@ namespace SubscriptionEngine
     {
         string Name { get; }
 
+        double DiscountPercent { get; }
+
         double ApplyDiscount(double originalPrice, User user, DateTime dateTime);
     }
 }
