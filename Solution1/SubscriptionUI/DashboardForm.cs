@@ -9,10 +9,20 @@ using System.Windows.Forms;
 
 namespace SubscriptionUI
 {
+    /// <summary>
+    /// Represents dashboard form.
+    /// </summary>
     public partial class DashboardForm : Form
     {
+        /// <summary>
+        /// Stores the application context.
+        /// </summary>
         private WinFormsApplicationContext applicationContext;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="DashboardForm"/> class.
+        /// </summary>
+        /// <param name="winFormsApplicationContext">The win forms application context.</param>
         public DashboardForm(WinFormsApplicationContext winFormsApplicationContext)
         {
             this.applicationContext = winFormsApplicationContext;
@@ -20,6 +30,9 @@ namespace SubscriptionUI
             this.LoadDashboard();
         }
 
+        /// <summary>
+        /// Executes the load dashboard operation.
+        /// </summary>
         private void LoadDashboard()
         {
             if (this.applicationContext.CurrentUser == null)

@@ -5,14 +5,32 @@ using System.Text;
 
 namespace SubscriptionEngine.Subscriptions
 {
+    /// <summary>
+    /// Represents subscription handler.
+    /// </summary>
     public class SubscriptionHandler
     {
+        /// <summary>
+        /// Stores the subscription repository.
+        /// </summary>
         private ISubscriptionRepository subscriptionRepository;
 
+        /// <summary>
+        /// Stores the activity log repository.
+        /// </summary>
         private IActivityLogRepository activityLogRepository;
 
+        /// <summary>
+        /// Stores the product repository.
+        /// </summary>
         private IProductRepository productRepository;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SubscriptionHandler"/> class.
+        /// </summary>
+        /// <param name="subscriptionRepository">The subscription repository.</param>
+        /// <param name="activityLogRepository">The activity log repository.</param>
+        /// <param name="productRepository">The product repository.</param>
         public SubscriptionHandler(ISubscriptionRepository subscriptionRepository, IActivityLogRepository activityLogRepository, IProductRepository productRepository)
         {
             this.subscriptionRepository = subscriptionRepository;
@@ -20,6 +38,12 @@ namespace SubscriptionEngine.Subscriptions
             this.productRepository = productRepository;
         }
 
+        /// <summary>
+        /// Executes the add subscription operation.
+        /// </summary>
+        /// <param name="user">The user.</param>
+        /// <param name="request">The request.</param>
+        /// <returns>The result of the add subscription operation.</returns>
         public Subscription AddSubscription(User user, AddSubscription request)
         {
             if (user == null)
@@ -49,6 +73,12 @@ namespace SubscriptionEngine.Subscriptions
             return subscription;
         }
 
+        /// <summary>
+        /// Executes the modify subscription operation.
+        /// </summary>
+        /// <param name="user">The user.</param>
+        /// <param name="modifySubscription">The modify subscription.</param>
+        /// <returns>The result of the modify subscription operation.</returns>
         public Subscription ModifySubscription(User user, ModifySubscription modifySubscription)
         {
             if (user == null)
@@ -114,6 +144,10 @@ namespace SubscriptionEngine.Subscriptions
             return subscription;
         }
 
+        /// <summary>
+        /// Executes the validate modify subscription operation.
+        /// </summary>
+        /// <param name="modifySubscription">The modify subscription.</param>
         private void ValidateModifySubscription(ModifySubscription modifySubscription)
         {
             if (modifySubscription.SubscriptionID == Guid.Empty)
@@ -137,12 +171,22 @@ namespace SubscriptionEngine.Subscriptions
             }
         }
 
+        /// <summary>
+        /// Executes the add log operation.
+        /// </summary>
+        /// <param name="user">The user.</param>
+        /// <param name="activity">The activity.</param>
+        /// <param name="description">The description.</param>
         private void AddLog(User user, string activity, string description)
         {
             ActivityLogEntry logEntry = new ActivityLogEntry(Guid.NewGuid(), user.ID, user.Email, activity, DateTime.Now, description);
             this.activityLogRepository.Add(logEntry);
         }
 
+        /// <summary>
+        /// Executes the validate add subscription operation.
+        /// </summary>
+        /// <param name="request">The request.</param>
         private void ValidateAddSubscription(AddSubscription request)
         {
             if (request == null)
@@ -171,6 +215,11 @@ namespace SubscriptionEngine.Subscriptions
             }
         }
 
+        /// <summary>
+        /// Executes the get subscriptions for user operation.
+        /// </summary>
+        /// <param name="user">The user.</param>
+        /// <returns>The result of the get subscriptions for user operation.</returns>
         public List<Subscription> GetSubscriptionsForUser(User user)
         {
             if (user == null)

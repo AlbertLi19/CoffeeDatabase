@@ -10,12 +10,25 @@ using System.Windows.Forms;
 
 namespace SubscriptionUI
 {
+    /// <summary>
+    /// Represents modify subscription form.
+    /// </summary>
     public partial class ModifySubscriptionForm : Form
     {
+        /// <summary>
+        /// Stores the application context.
+        /// </summary>
         private WinFormsApplicationContext applicationContext;
 
+        /// <summary>
+        /// Stores the subscriptions.
+        /// </summary>
         private List<Subscription> subscriptions = new List<Subscription>();
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ModifySubscriptionForm"/> class.
+        /// </summary>
+        /// <param name="applicationContext">The application context.</param>
         public ModifySubscriptionForm(WinFormsApplicationContext applicationContext)
         {
             this.applicationContext = applicationContext;
@@ -23,6 +36,9 @@ namespace SubscriptionUI
             this.LoadFormData();
         }
 
+        /// <summary>
+        /// Executes the load form data operation.
+        /// </summary>
         private void LoadFormData()
         {
             User user = applicationContext.CurrentUser;
@@ -43,6 +59,11 @@ namespace SubscriptionUI
             this.DeliveryFrequencyComboBox.DataSource = Enum.GetValues(typeof(DeliveryFrequency));
         }
 
+        /// <summary>
+        /// Executes the modify subscription button click operation.
+        /// </summary>
+        /// <param name="sender">The sender.</param>
+        /// <param name="e">The e.</param>
         private void ModifySubscriptionButton_Click(object sender, EventArgs e)
         {
             try
@@ -86,11 +107,19 @@ namespace SubscriptionUI
             }
         }
 
+        /// <summary>
+        /// Executes the subscription combo box selected index changed operation.
+        /// </summary>
+        /// <param name="sender">The sender.</param>
+        /// <param name="e">The e.</param>
         private void SubscriptionComboBox_SelectedIndexChanged(object sender, EventArgs e)
         {
             this.LoadSubscription();
         }
 
+        /// <summary>
+        /// Executes the load subscription operation.
+        /// </summary>
         private void LoadSubscription()
         {
             Subscription selectedSubscription = (Subscription)SubscriptionComboBox.SelectedItem;

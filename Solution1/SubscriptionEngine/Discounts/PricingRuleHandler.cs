@@ -1,27 +1,56 @@
-﻿using SubscriptionEngine.Repositories;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿// <copyright file="PricingRuleHandler.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionEngine.Discounts
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Text;
+    using SubscriptionEngine.Repositories;
+
+    /// <summary>
+    /// Pricing rule handler.
+    /// </summary>
     public class PricingRuleHandler
     {
+        /// <summary>
+        /// Pricing rule repository.
+        /// </summary>
         private IPricingRuleRepository pricingRuleRepository;
 
+        /// <summary>
+        /// Activity log repository.
+        /// </summary>
         private IActivityLogRepository activityLogRepository;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="PricingRuleHandler"/> class.
+        /// </summary>
+        /// <param name="pricingRuleRepository">Pricing rule repository.</param>
+        /// <param name="activityLogRepository">Activity log repository.</param>
         public PricingRuleHandler(IPricingRuleRepository pricingRuleRepository, IActivityLogRepository activityLogRepository)
         {
             this.pricingRuleRepository = pricingRuleRepository;
             this.activityLogRepository = activityLogRepository;
         }
 
+        /// <summary>
+        /// Gets all pricing rules.
+        /// </summary>
+        /// <returns>Pricing rules as a list.</returns>
         public List<IPricingRule> GetPricingRules()
         {
             return this.pricingRuleRepository.GetAll();
         }
 
+        /// <summary>
+        /// Validate and add pricing rule.
+        /// </summary>
+        /// <param name="user">Current user.</param>
+        /// <param name="pricingRuleRequest">Pricing rule request.</param>
+        /// <returns>Pricing rule.</returns>
+        /// <exception cref="Exception">Throws exception if user null, pricing request null, or user isn't subscription manager.</exception>
         public IPricingRule AddPricingRule(User user, AddPricingRule pricingRuleRequest)
         {
             if (user == null)
@@ -47,6 +76,11 @@ namespace SubscriptionEngine.Discounts
             return newRule;
         }
 
+        /// <summary>
+        /// Executes the create pricing rule operation.
+        /// </summary>
+        /// <param name="pricingRuleRequest">The pricing rule request.</param>
+        /// <returns>The result of the create pricing rule operation.</returns>
         private IPricingRule CreatePricingRule(AddPricingRule pricingRuleRequest)
         {
             PercentageDiscountRule percentageDiscountRule = new PercentageDiscountRule(
@@ -58,6 +92,10 @@ namespace SubscriptionEngine.Discounts
             return percentageDiscountRule;
         }
 
+        /// <summary>
+        /// Executes the validate add pricing rule operation.
+        /// </summary>
+        /// <param name="pricingRule">The pricing rule.</param>
         private void ValidateAddPricingRule(AddPricingRule pricingRule)
         {
             if (string.IsNullOrWhiteSpace(pricingRule.Name))
@@ -76,6 +114,11 @@ namespace SubscriptionEngine.Discounts
             }
         }
 
+        /// <summary>
+        /// Executes the add log operation.
+        /// </summary>
+        /// <param name="user">The user.</param>
+        /// <param name="pricingRule">The pricing rule.</param>
         private void AddLog(User user, IPricingRule pricingRule)
         {
             ActivityLogEntry logEntry = new ActivityLogEntry(

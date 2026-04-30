@@ -9,16 +9,31 @@ using System.Windows.Forms;
 
 namespace SubscriptionUI
 {
+    /// <summary>
+    /// Represents login form.
+    /// </summary>
     public partial class LoginForm : Form
     {
+        /// <summary>
+        /// Stores the application context.
+        /// </summary>
         private WinFormsApplicationContext applicationContext;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="LoginForm"/> class.
+        /// </summary>
+        /// <param name="applicationContext">The application context.</param>
         public LoginForm(WinFormsApplicationContext applicationContext)
         {
             this.applicationContext = applicationContext;
             InitializeComponent();
         }
 
+        /// <summary>
+        /// Executes the login button click operation.
+        /// </summary>
+        /// <param name="sender">The sender.</param>
+        /// <param name="e">The e.</param>
         private void LoginButton_Click(object sender, EventArgs e)
         {
             try

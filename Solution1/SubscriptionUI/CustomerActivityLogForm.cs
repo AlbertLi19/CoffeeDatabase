@@ -9,10 +9,20 @@ using System.Windows.Forms;
 
 namespace SubscriptionUI
 {
+    /// <summary>
+    /// Represents customer activity log form.
+    /// </summary>
     public partial class CustomerActivityLogForm : Form
     {
+        /// <summary>
+        /// Stores the application context.
+        /// </summary>
         private WinFormsApplicationContext applicationContext;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="CustomerActivityLogForm"/> class.
+        /// </summary>
+        /// <param name="applicationContext">The application context.</param>
         public CustomerActivityLogForm(WinFormsApplicationContext applicationContext)
         {
             this.applicationContext = applicationContext;
@@ -20,6 +30,9 @@ namespace SubscriptionUI
             LoadActivity();
         }
 
+        /// <summary>
+        /// Executes the load activity operation.
+        /// </summary>
         private void LoadActivity()
         {
             if (applicationContext == null)
@@ -49,6 +62,11 @@ namespace SubscriptionUI
             this.UserActivityDataGridView.DataSource = rows;
         }
 
+        /// <summary>
+        /// Executes the user activity data grid view cell content click operation.
+        /// </summary>
+        /// <param name="sender">The sender.</param>
+        /// <param name="e">The e.</param>
         private void UserActivityDataGridView_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 

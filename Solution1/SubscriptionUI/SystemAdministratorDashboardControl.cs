@@ -9,10 +9,20 @@ using System.Windows.Forms;
 
 namespace SubscriptionUI
 {
+    /// <summary>
+    /// Represents system administrator dashboard control.
+    /// </summary>
     public partial class SystemAdministratorDashboardControl : UserControl
     {
+        /// <summary>
+        /// Stores the application context.
+        /// </summary>
         private WinFormsApplicationContext applicationContext;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="SystemAdministratorDashboardControl"/> class.
+        /// </summary>
+        /// <param name="applicationContext">The application context.</param>
         public SystemAdministratorDashboardControl(WinFormsApplicationContext applicationContext)
         {
             this.applicationContext = applicationContext;
@@ -20,6 +30,9 @@ namespace SubscriptionUI
             LoadActivityHistory();
         }
 
+        /// <summary>
+        /// Executes the load activity history operation.
+        /// </summary>
         private void LoadActivityHistory()
         {
             User user = this.applicationContext.CurrentUser;

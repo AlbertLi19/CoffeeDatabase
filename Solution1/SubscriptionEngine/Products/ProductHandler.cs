@@ -5,18 +5,38 @@ using System.Text;
 
 namespace SubscriptionEngine.Products
 {
+    /// <summary>
+    /// Represents product handler.
+    /// </summary>
     public class ProductHandler
     {
+        /// <summary>
+        /// Stores the product repository.
+        /// </summary>
         private IProductRepository productRepository;
 
+        /// <summary>
+        /// Stores the activity log repository.
+        /// </summary>
         private IActivityLogRepository activityLogRepository;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="ProductHandler"/> class.
+        /// </summary>
+        /// <param name="productRepository">The product repository.</param>
+        /// <param name="activityLogRepository">The activity log repository.</param>
         public ProductHandler(IProductRepository productRepository, IActivityLogRepository activityLogRepository)
         {
             this.productRepository = productRepository;
             this.activityLogRepository = activityLogRepository;
         }
 
+        /// <summary>
+        /// Executes the add coffee operation.
+        /// </summary>
+        /// <param name="user">The user.</param>
+        /// <param name="coffeeRequest">The coffee request.</param>
+        /// <returns>The result of the add coffee operation.</returns>
         public CoffeeProduct AddCoffee(User user, AddCoffee coffeeRequest)
         {
             if (user == null)
@@ -50,12 +70,21 @@ namespace SubscriptionEngine.Products
 
         }
 
+        /// <summary>
+        /// Executes the log activity operation.
+        /// </summary>
+        /// <param name="user">The user.</param>
+        /// <param name="coffeeProduct">The coffee product.</param>
         private void LogActivity(User user, CoffeeProduct coffeeProduct)
         {
             ActivityLogEntry log = new ActivityLogEntry(Guid.NewGuid(), user.ID, user.Email, "Add Coffee Product", DateTime.Now, $"Supplier {user.Email} added coffee product {coffeeProduct.Name}");
             this.activityLogRepository.Add(log);
         }
 
+        /// <summary>
+        /// Executes the validate add coffee operation.
+        /// </summary>
+        /// <param name="coffeeRequest">The coffee request.</param>
         private void ValidateAddCoffee(AddCoffee coffeeRequest)
         {
             if (coffeeRequest == null)

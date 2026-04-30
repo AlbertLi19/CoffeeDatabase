@@ -10,10 +10,20 @@ using System.Windows.Forms;
 
 namespace SubscriptionUI
 {
+    /// <summary>
+    /// Represents add subscription form.
+    /// </summary>
     public partial class AddSubscriptionForm : Form
     {
+        /// <summary>
+        /// Stores the application context.
+        /// </summary>
         private WinFormsApplicationContext applicationContext;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AddSubscriptionForm"/> class.
+        /// </summary>
+        /// <param name="applicationContext">The application context.</param>
         public AddSubscriptionForm(WinFormsApplicationContext applicationContext)
         {
             this.applicationContext = applicationContext;
@@ -21,12 +31,20 @@ namespace SubscriptionUI
             this.LoadFormData();
         }
 
+        /// <summary>
+        /// Executes the load form data operation.
+        /// </summary>
         private void LoadFormData()
         {
             this.SelectionStrategyComboBox.DataSource = Enum.GetValues(typeof(CoffeeSelectionStrategy));
             this.DeliveryFrequencyComboBox.DataSource = Enum.GetValues(typeof(DeliveryFrequency));
         }
 
+        /// <summary>
+        /// Executes the submit add subscription button click operation.
+        /// </summary>
+        /// <param name="sender">The sender.</param>
+        /// <param name="e">The e.</param>
         private void SubmitAddSubscriptionButton_Click(object sender, EventArgs e)
         {
             try

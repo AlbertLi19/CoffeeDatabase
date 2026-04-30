@@ -9,14 +9,29 @@ using SubscriptionEngine.Repositories;
 
 namespace SubscriptionTests
 {
+    /// <summary>
+    /// Represents product tests.
+    /// </summary>
     public class ProductTests
     {
+        /// <summary>
+        /// Stores the product repository.
+        /// </summary>
         private InMemoryProductRepository productRepository;
 
+        /// <summary>
+        /// Stores the activity log repository.
+        /// </summary>
         private InMemoryActivityLogRepository activityLogRepository;
 
+        /// <summary>
+        /// Stores the product handler.
+        /// </summary>
         private ProductHandler productHandler;
 
+        /// <summary>
+        /// Executes the setup operation.
+        /// </summary>
         [SetUp]
         public void Setup()
         {
@@ -25,6 +40,9 @@ namespace SubscriptionTests
             productHandler = new ProductHandler(productRepository, activityLogRepository);
         }
 
+        /// <summary>
+        /// Executes the normal case add product operation.
+        /// </summary>
         [Test]
         public void NormalCaseAddProduct()
         {
@@ -38,6 +56,9 @@ namespace SubscriptionTests
             Assert.That(productRepository.GetAll()[0].Name, Is.EqualTo("Ethiopian Yirgacheffe"));
         }
 
+        /// <summary>
+        /// Executes the normal case activity log entry operation.
+        /// </summary>
         [Test]
         public void NormalCaseActivityLogEntry()
         {
@@ -51,6 +72,9 @@ namespace SubscriptionTests
             Assert.That(logs[0].UserEmail, Is.EqualTo(supplier.Email));
         }
 
+        /// <summary>
+        /// Executes the exceptional case missing name operation.
+        /// </summary>
         [Test]
         public void ExceptionalCaseMissingName()
         {
@@ -60,6 +84,9 @@ namespace SubscriptionTests
             Assert.Throws<Exception>(() => productHandler.AddCoffee(supplier, addCoffeeRequest));
         }
 
+        /// <summary>
+        /// Executes the exceptional case missing bag size operation.
+        /// </summary>
         [Test]
         public void ExceptionalCaseMissingBagSize()
         {
@@ -69,6 +96,9 @@ namespace SubscriptionTests
             Assert.Throws<Exception>(() => productHandler.AddCoffee(supplier, addCoffeeRequest));
         }
 
+        /// <summary>
+        /// Executes the exceptional case customer adds product operation.
+        /// </summary>
         [Test]
         public void ExceptionalCaseCustomerAddsProduct()
         {
@@ -77,6 +107,10 @@ namespace SubscriptionTests
             Assert.Throws<Exception>(() => productHandler.AddCoffee(customer, addCoffeeRequest));
         }
 
+        /// <summary>
+        /// Executes the create coffee request operation.
+        /// </summary>
+        /// <returns>The result of the create coffee request operation.</returns>
         private AddCoffee CreateCoffeeRequest()
         {
             return new AddCoffee
@@ -90,6 +124,10 @@ namespace SubscriptionTests
             };
         }
 
+        /// <summary>
+        /// Executes the create supplier operation.
+        /// </summary>
+        /// <returns>The result of the create supplier operation.</returns>
         private Supplier CreateSupplier()
         {
             return new Supplier(
@@ -100,6 +138,10 @@ namespace SubscriptionTests
                 "1234567890");
         }
 
+        /// <summary>
+        /// Executes the create customer operation.
+        /// </summary>
+        /// <returns>The result of the create customer operation.</returns>
         private Customer CreateCustomer()
         {
             return new Customer(

@@ -6,16 +6,34 @@ using SubscriptionEngine.Authentication;
 
 namespace SubscriptionTests
 {
+    /// <summary>
+    /// Represents account tests.
+    /// </summary>
     public class AccountTests
     {
+        /// <summary>
+        /// Stores the user repository.
+        /// </summary>
         private InMemoryUserRepository userRepository;
 
+        /// <summary>
+        /// Stores the activity log repository.
+        /// </summary>
         private InMemoryActivityLogRepository activityLogRepository;
 
+        /// <summary>
+        /// Stores the authenticator.
+        /// </summary>
         private ThirdPartyAuthenticator authenticator;
 
+        /// <summary>
+        /// Stores the account handler.
+        /// </summary>
         private AccountHandler accountHandler;
 
+        /// <summary>
+        /// Executes the setup operation.
+        /// </summary>
         [SetUp]
         public void Setup()
         {
@@ -27,6 +45,9 @@ namespace SubscriptionTests
             accountHandler = new AccountHandler(userRepository, activityLogRepository, authenticator);
         }
 
+        /// <summary>
+        /// Executes the normal case register to activity log operation.
+        /// </summary>
         [Test]
         public void NormalCaseRegisterToActivityLog()
         {
@@ -38,6 +59,9 @@ namespace SubscriptionTests
             Assert.That(logs[0].Activity, Is.EqualTo("User Registration"));
         }
 
+        /// <summary>
+        /// Executes the normal case register customer operation.
+        /// </summary>
         [Test]
         public void NormalCaseRegisterCustomer()
         {
@@ -48,6 +72,9 @@ namespace SubscriptionTests
             Assert.That(userRepository.GetByEmail("testemail@gmail.com"), Is.SameAs(newUser));
         }
 
+        /// <summary>
+        /// Executes the normal case register admin operation.
+        /// </summary>
         [Test]
         public void NormalCaseRegisterAdmin()
         {
@@ -58,6 +85,9 @@ namespace SubscriptionTests
             Assert.That(userRepository.GetByEmail("testemail@gmail.com"), Is.SameAs(newUser));
         }
 
+        /// <summary>
+        /// Executes the normal case register subscription manager operation.
+        /// </summary>
         [Test]
         public void NormalCaseRegisterSubscriptionManager()
         {
@@ -68,6 +98,9 @@ namespace SubscriptionTests
             Assert.That(userRepository.GetByEmail("testemail@gmail.com"), Is.SameAs(newUser));
         }
 
+        /// <summary>
+        /// Executes the normal case register supplier operation.
+        /// </summary>
         [Test]
         public void NormalCaseRegisterSupplier()
         {
@@ -78,6 +111,9 @@ namespace SubscriptionTests
             Assert.That(userRepository.GetByEmail("testemail@gmail.com"), Is.SameAs(newUser));
         }
 
+        /// <summary>
+        /// Executes the exceptional case register blank email operation.
+        /// </summary>
         [Test]
         public void ExceptionalCaseRegisterBlankEmail()
         {
@@ -85,6 +121,9 @@ namespace SubscriptionTests
             Assert.Throws<System.Exception>(() => accountHandler.Register(registrationRequest));
         }
 
+        /// <summary>
+        /// Executes the exceptional case register email already exists operation.
+        /// </summary>
         [Test]
         public void ExceptionalCaseRegisterEmailAlreadyExists()
         {
@@ -94,6 +133,12 @@ namespace SubscriptionTests
             Assert.Throws<System.Exception>(() => accountHandler.Register(dupeRequest));
         }
 
+        /// <summary>
+        /// Executes the create registration request operation.
+        /// </summary>
+        /// <param name="role">The role.</param>
+        /// <param name="email">The email.</param>
+        /// <returns>The result of the create registration request operation.</returns>
         private static RegistrationRequest CreateRegistrationRequest(UserRole role, string email)
         {
             return new RegistrationRequest

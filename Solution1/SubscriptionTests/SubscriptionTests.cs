@@ -8,24 +8,54 @@ using SubscriptionEngine.Subscriptions;
 
 namespace SubscriptionTests
 {
+    /// <summary>
+    /// Represents subscription tests.
+    /// </summary>
     public class SubscriptionTests
     {
+        /// <summary>
+        /// Stores the subscription repository.
+        /// </summary>
         private InMemorySubscriptionRepository subscriptionRepository;
 
+        /// <summary>
+        /// Stores the activity log repository.
+        /// </summary>
         private InMemoryActivityLogRepository activityLogRepository;
 
+        /// <summary>
+        /// Stores the product repository.
+        /// </summary>
         private InMemoryProductRepository productRepository;
 
+        /// <summary>
+        /// Stores the subscription handler.
+        /// </summary>
         private SubscriptionHandler subscriptionHandler;
 
+        /// <summary>
+        /// Stores the customer.
+        /// </summary>
         private Customer customer;
 
+        /// <summary>
+        /// Stores the supplier.
+        /// </summary>
         private Supplier supplier;
 
+        /// <summary>
+        /// Stores the coffee product.
+        /// </summary>
         private CoffeeProduct coffeeProduct;
 
+        /// <summary>
+        /// Stores the request.
+        /// </summary>
         private AddSubscription request;
 
+        /// <summary>
+        /// Executes the setup operation.
+        /// </summary>
         [SetUp]
         public void Setup()
         {
@@ -46,6 +76,9 @@ namespace SubscriptionTests
             };
         }
 
+        /// <summary>
+        /// Executes the normal case add subscription operation.
+        /// </summary>
         [Test]
         public void NormalCaseAddSubscription()
         {
@@ -58,12 +91,18 @@ namespace SubscriptionTests
             Assert.That(subscription.IsActive, Is.True);
         }
 
+        /// <summary>
+        /// Executes the exceptional case supplier add subscription operation.
+        /// </summary>
         [Test]
         public void ExceptionalCaseSupplierAddSubscription()
         {
             Assert.Throws<Exception>(() => subscriptionHandler.AddSubscription(supplier, request));
         }
 
+        /// <summary>
+        /// Executes the normal case add subscription activity log operation.
+        /// </summary>
         [Test]
         public void NormalCaseAddSubscriptionActivityLog()
         {
@@ -73,6 +112,9 @@ namespace SubscriptionTests
             Assert.That(logs[0].Activity, Is.EqualTo("Subscription Created"));
         }
 
+        /// <summary>
+        /// Executes the normal case modify subscription operation.
+        /// </summary>
         [Test]
         public void NormalCaseModifySubscription()
         {
@@ -96,6 +138,9 @@ namespace SubscriptionTests
             Assert.That(modifiedSubscription.IsActive, Is.False);
         }
 
+        /// <summary>
+        /// Executes the exceptional case other user modify subscription operation.
+        /// </summary>
         [Test]
         public void ExceptionalCaseOtherUserModifySubscription()
         {
@@ -112,6 +157,9 @@ namespace SubscriptionTests
             Assert.Throws<Exception>(() => subscriptionHandler.ModifySubscription(otherCustomer, modifySubscription));
         }
 
+        /// <summary>
+        /// Executes the normal case modify subscription activity log operation.
+        /// </summary>
         [Test]
         public void NormalCaseModifySubscriptionActivityLog()
         {

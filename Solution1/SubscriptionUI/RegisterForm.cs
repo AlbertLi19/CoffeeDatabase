@@ -10,10 +10,20 @@ using System.Windows.Forms;
 
 namespace SubscriptionUI
 {
+    /// <summary>
+    /// Represents register form.
+    /// </summary>
     public partial class RegisterForm : Form
     {
+        /// <summary>
+        /// Stores the win forms application context.
+        /// </summary>
         private WinFormsApplicationContext winFormsApplicationContext;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="RegisterForm"/> class.
+        /// </summary>
+        /// <param name="winFormsApplicationContext">The win forms application context.</param>
         public RegisterForm(WinFormsApplicationContext winFormsApplicationContext)
         {
             this.winFormsApplicationContext = winFormsApplicationContext;
@@ -21,11 +31,19 @@ namespace SubscriptionUI
             this.LoadRoles();
         }
 
+        /// <summary>
+        /// Executes the load roles operation.
+        /// </summary>
         public void LoadRoles()
         {
             this.UserRoleComboBox.DataSource = Enum.GetValues(typeof(SubscriptionEngine.UserRole));
         }
 
+        /// <summary>
+        /// Executes the register button click operation.
+        /// </summary>
+        /// <param name="sender">The sender.</param>
+        /// <param name="e">The e.</param>
         private void RegisterButton_Click(object sender, EventArgs e)
         {
             try
@@ -42,6 +60,10 @@ namespace SubscriptionUI
             }
         }
 
+        /// <summary>
+        /// Executes the build registration request operation.
+        /// </summary>
+        /// <returns>The result of the build registration request operation.</returns>
         private RegistrationRequest BuildRegistrationRequest()
         {
             return new RegistrationRequest

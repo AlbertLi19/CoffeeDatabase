@@ -10,10 +10,20 @@ using System.Windows.Forms;
 
 namespace SubscriptionUI
 {
+    /// <summary>
+    /// Represents add pricing rule form.
+    /// </summary>
     public partial class AddPricingRuleForm : Form
     {
+        /// <summary>
+        /// Stores the application context.
+        /// </summary>
         private WinFormsApplicationContext applicationContext;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AddPricingRuleForm"/> class.
+        /// </summary>
+        /// <param name="applicationContext">The application context.</param>
         public AddPricingRuleForm(WinFormsApplicationContext applicationContext)
         {
             this.applicationContext = applicationContext;
@@ -23,6 +33,11 @@ namespace SubscriptionUI
             this.EndDateTimePicker.Value = new DateTime(2100, 1, 1);
         }
 
+        /// <summary>
+        /// Executes the add pricing rule button click operation.
+        /// </summary>
+        /// <param name="sender">The sender.</param>
+        /// <param name="e">The e.</param>
         private void AddPricingRuleButton_Click(object sender, EventArgs e)
         {
             try
@@ -53,6 +68,9 @@ namespace SubscriptionUI
 
         }
 
+        /// <summary>
+        /// Executes the load pricing rules operation.
+        /// </summary>
         private void LoadPricingRules()
         {
             var rows = this.applicationContext.PricingRuleHandler.GetPricingRules().Select(rule => new
@@ -64,6 +82,9 @@ namespace SubscriptionUI
             this.PricingRuleDataGridView.DataSource = rows;
         }
 
+        /// <summary>
+        /// Executes the clear form operation.
+        /// </summary>
         private void ClearForm()
         {
             this.PricingRuleNameTextBox.Clear();

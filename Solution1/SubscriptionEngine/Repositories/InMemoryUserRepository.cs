@@ -4,15 +4,30 @@ using System.Text;
 
 namespace SubscriptionEngine.Repositories
 {
+    /// <summary>
+    /// Represents in memory user repository.
+    /// </summary>
     public class InMemoryUserRepository : IUserRepository
     {
+        /// <summary>
+        /// Stores the users.
+        /// </summary>
         private List<User> users = new List<User>();
 
+        /// <summary>
+        /// Executes the add operation.
+        /// </summary>
+        /// <param name="user">The user.</param>
         public void Add(User user)
         {
             users.Add(user);
         }
 
+        /// <summary>
+        /// Executes the get user by id operation.
+        /// </summary>
+        /// <param name="id">The id.</param>
+        /// <returns>The result of the get user by id operation.</returns>
         public User GetUserByID(Guid id)
         {
             try
@@ -25,6 +40,11 @@ namespace SubscriptionEngine.Repositories
             }
         }
 
+        /// <summary>
+        /// Executes the get by email operation.
+        /// </summary>
+        /// <param name="email">The email.</param>
+        /// <returns>The result of the get by email operation.</returns>
         public User GetByEmail(string email)
         {
             try
@@ -37,11 +57,20 @@ namespace SubscriptionEngine.Repositories
             }
         }
 
+        /// <summary>
+        /// Executes the user exists by email operation.
+        /// </summary>
+        /// <param name="email">The email.</param>
+        /// <returns>The result of the user exists by email operation.</returns>
         public bool UserExistsByEmail(string email)
         {
             return this.users.Any(u => u.Email.Equals(email, StringComparison.OrdinalIgnoreCase));
         }
 
+        /// <summary>
+        /// Executes the get all users operation.
+        /// </summary>
+        /// <returns>The result of the get all users operation.</returns>
         public List<User> GetAllUsers()
         {
             return users;

@@ -8,6 +8,9 @@ using SubscriptionEngine.Subscriptions;
 
 namespace SubscriptionUI
 {
+    /// <summary>
+    /// Represents program.
+    /// </summary>
     internal static class Program
     {
         /// <summary>
@@ -23,6 +26,10 @@ namespace SubscriptionUI
             Application.Run(new MainForm(applicationContext));
         }
 
+        /// <summary>
+        /// Executes the build application context operation.
+        /// </summary>
+        /// <returns>The result of the build application context operation.</returns>
         private static WinFormsApplicationContext BuildApplicationContext()
         {
             InMemoryUserRepository userRepository = new InMemoryUserRepository();

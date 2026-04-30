@@ -11,10 +11,20 @@ using System.Linq;
 
 namespace SubscriptionUI
 {
+    /// <summary>
+    /// Represents add coffee form.
+    /// </summary>
     public partial class AddCoffeeForm : Form
     {
+        /// <summary>
+        /// Stores the application context.
+        /// </summary>
         private WinFormsApplicationContext applicationContext;
 
+        /// <summary>
+        /// Initializes a new instance of the <see cref="AddCoffeeForm"/> class.
+        /// </summary>
+        /// <param name="context">The context.</param>
         public AddCoffeeForm(WinFormsApplicationContext context)
         {
             this.applicationContext = context;
@@ -22,6 +32,11 @@ namespace SubscriptionUI
             this.LoadRoastTypes();
         }
 
+        /// <summary>
+        /// Executes the add coffee submit button click operation.
+        /// </summary>
+        /// <param name="sender">The sender.</param>
+        /// <param name="e">The e.</param>
         private void AddCoffeeSubmitButton_Click(object sender, EventArgs e)
         {
             try
@@ -43,6 +58,10 @@ namespace SubscriptionUI
             }
         }
 
+        /// <summary>
+        /// Executes the build coffee request operation.
+        /// </summary>
+        /// <returns>The result of the build coffee request operation.</returns>
         private AddCoffee BuildCoffeeRequest()
         {
             List<string> flavorNotes = this.FlavorNotesTextBox.Lines.Where(line => !string.IsNullOrWhiteSpace(line)).ToList();
@@ -61,6 +80,9 @@ namespace SubscriptionUI
             return coffeeRequest;
         }
 
+        /// <summary>
+        /// Executes the load roast types operation.
+        /// </summary>
         private void LoadRoastTypes()
         {
             this.RoastTypeComboBox.DataSource = Enum.GetValues(typeof(SubscriptionEngine.Products.RoastType));

@@ -8,16 +8,34 @@ using SubscriptionEngine.Repositories;
 
 namespace SubscriptionTests
 {
+    /// <summary>
+    /// Represents pricing rule tests.
+    /// </summary>
     public class PricingRuleTests
     {
+        /// <summary>
+        /// Stores the pricing rule repository.
+        /// </summary>
         private InMemoryPricingRuleRepository pricingRuleRepository;
 
+        /// <summary>
+        /// Stores the activity log repository.
+        /// </summary>
         private InMemoryActivityLogRepository activityLogRepository;
 
+        /// <summary>
+        /// Stores the pricing rule handler.
+        /// </summary>
         private PricingRuleHandler pricingRuleHandler;
 
+        /// <summary>
+        /// Stores the subscription manager.
+        /// </summary>
         private SubscriptionManager subscriptionManager;
 
+        /// <summary>
+        /// Executes the setup operation.
+        /// </summary>
         [SetUp]
         public void Setup()
         {
@@ -28,6 +46,9 @@ namespace SubscriptionTests
 
         }
 
+        /// <summary>
+        /// Executes the normal case sub manager operation.
+        /// </summary>
         [Test]
         public void NormalCaseSubManager()
         {
@@ -45,6 +66,9 @@ namespace SubscriptionTests
             Assert.That(pricingRuleRepository.GetAll().Count, Is.EqualTo(1));
         }
 
+        /// <summary>
+        /// Executes the exceptional case customer attempt operation.
+        /// </summary>
         [Test]
         public void ExceptionalCaseCustomerAttempt()
         {
@@ -61,6 +85,9 @@ namespace SubscriptionTests
             Assert.Throws<Exception>(() => pricingRuleHandler.AddPricingRule(customer, ruleRequest));
         }
 
+        /// <summary>
+        /// Executes the normal case activity log operation.
+        /// </summary>
         [Test]
         public void NormalCaseActivityLog()
         {
