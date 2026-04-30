@@ -52,7 +52,7 @@ namespace SubscriptionEngine.Products
 
         private void LogActivity(User user, CoffeeProduct coffeeProduct)
         {
-            ActivityLogEntry log = new ActivityLogEntry(Guid.NewGuid(), user.ID, user.Email, "Add Coffee Product", DateTime.UtcNow, $"Supplier {user.Email} added coffee product {coffeeProduct.Name}");
+            ActivityLogEntry log = new ActivityLogEntry(Guid.NewGuid(), user.ID, user.Email, "Add Coffee Product", DateTime.Now, $"Supplier {user.Email} added coffee product {coffeeProduct.Name}");
             this.activityLogRepository.Add(log);
         }
 

@@ -15,7 +15,7 @@ namespace SubscriptionEngine.Repositories
 
         public List<ActivityLogEntry> GetAll()
         {
-            return activityLogs;
+            return this.activityLogs.OrderByDescending(activityLogEntry => activityLogEntry.Time).ToList();
         }
 
         public List<ActivityLogEntry> GetByUserID(Guid userID)

@@ -79,7 +79,7 @@ namespace SubscriptionEngine.AccountManagement
 
         private void RegisterActivity(User user)
         {
-            ActivityLogEntry newEntry = new ActivityLogEntry(Guid.NewGuid(), user.ID, user.Email, "User Registration", DateTime.UtcNow, $"User {user.Name} registered with email {user.Email}.");
+            ActivityLogEntry newEntry = new ActivityLogEntry(Guid.NewGuid(), user.ID, user.Email, "User Registration", DateTime.Now, $"User {user.Name} registered with email {user.Email}.");
             this.activityLogRepository.Add(newEntry);
         }
     }
