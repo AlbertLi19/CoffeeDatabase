@@ -17,5 +17,11 @@ namespace SubscriptionUI
             this.applicationContext = applicationContext;
             InitializeComponent();
         }
+
+        private void AddPricingRuleButton_Click(object sender, EventArgs e)
+        {
+            AddPricingRuleForm addPricingRuleForm = new AddPricingRuleForm(applicationContext);
+            addPricingRuleForm.ShowDialog();
+        }
     }
 }

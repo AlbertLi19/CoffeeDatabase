@@ -1,0 +1,75 @@
+﻿using SubscriptionEngine;
+using SubscriptionEngine.Discounts;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Text;
+using System.Windows.Forms;
+
+namespace SubscriptionUI
+{
+    public partial class AddPricingRuleForm : Form
+    {
+        private WinFormsApplicationContext applicationContext;
+
+        public AddPricingRuleForm(WinFormsApplicationContext applicationContext)
+        {
+            this.applicationContext = applicationContext;
+            InitializeComponent();
+            LoadPricingRules();
+            this.StartDateTimePicker.Value = DateTime.Today;
+            this.EndDateTimePicker.Value = new DateTime(2100, 1, 1);
+        }
+
+        private void AddPricingRuleButton_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                User user = this.applicationContext.CurrentUser;
+                if (user == null)
+                {
+                    throw new Exception("user must be logged in");
+                }
+
+                AddPricingRule pricingRuleRequest = new AddPricingRule
+                {
+                    Name = PricingRuleNameTextBox.Text,
+                    DiscountPercentage = decimal.ToDouble(DiscountNumericUpDown.Value),
+                    StartDate = StartDateTimePicker.Value.Date,
+                    EndDate = EndDateTimePicker.Value.Date,
+                };
+
+                IPricingRule pricingRule = this.applicationContext.PricingRuleHandler.AddPricingRule(user, pricingRuleRequest);
+                MessageBox.Show($"Added pricing rule: {pricingRule.Name}", "Pricing rule added", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                this.ClearForm();
+                this.LoadPricingRules();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Failed adding pricing rule", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+
+        }
+
+        private void LoadPricingRules()
+        {
+            var rows = this.applicationContext.PricingRuleHandler.GetPricingRules().Select(rule => new
+            {
+                Name = rule.Name,
+                RuleType = rule.GetType().Name,
+                DiscountPercentage = rule.DiscountPercent.ToString(),
+            }).ToList();
+            this.PricingRuleDataGridView.DataSource = rows;
+        }
+
+        private void ClearForm()
+        {
+            this.PricingRuleNameTextBox.Clear();
+            this.DiscountNumericUpDown.Value = 1;
+            this.StartDateTimePicker.Value = DateTime.Today;
+            this.EndDateTimePicker.Value = new DateTime(2100, 1, 1);
+        }
+    }
+}

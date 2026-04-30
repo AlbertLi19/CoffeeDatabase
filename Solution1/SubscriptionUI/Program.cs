@@ -1,6 +1,7 @@
 using SubscriptionEngine;
 using SubscriptionEngine.AccountManagement;
 using SubscriptionEngine.Authentication;
+using SubscriptionEngine.Discounts;
 using SubscriptionEngine.Products;
 using SubscriptionEngine.Repositories;
 using SubscriptionEngine.Subscriptions;
@@ -28,14 +29,16 @@ namespace SubscriptionUI
             InMemoryActivityLogRepository activityLogRepository = new InMemoryActivityLogRepository();
             InMemoryProductRepository productRepository = new InMemoryProductRepository();
             InMemorySubscriptionRepository subscriptionRepository = new InMemorySubscriptionRepository();
+            InMemoryPricingRuleRepository pricingRuleRepository = new InMemoryPricingRuleRepository();
             ThirdPartyAuthenticator authenticator = new ThirdPartyAuthenticator();
             AuthenticationHandler authenticationHandler = new AuthenticationHandler(authenticator, userRepository);
             AccountHandler accountHandler = new AccountHandler(userRepository, activityLogRepository, authenticator);
             ProductHandler productHandler = new ProductHandler(productRepository, activityLogRepository);
             SubscriptionHandler subscriptionHandler = new SubscriptionHandler(subscriptionRepository, activityLogRepository, productRepository);
             ActivityLogHandler activityLogHandler = new ActivityLogHandler(activityLogRepository);
+            PricingRuleHandler pricingRuleHandler = new PricingRuleHandler(pricingRuleRepository, activityLogRepository);
 
-            return new WinFormsApplicationContext(accountHandler, authenticationHandler, productHandler, subscriptionHandler, activityLogHandler);
+            return new WinFormsApplicationContext(accountHandler, authenticationHandler, productHandler, subscriptionHandler, activityLogHandler, pricingRuleHandler);
         }
     }
 }

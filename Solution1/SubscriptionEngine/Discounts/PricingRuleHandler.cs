@@ -17,6 +17,11 @@ namespace SubscriptionEngine.Discounts
             this.activityLogRepository = activityLogRepository;
         }
 
+        public List<IPricingRule> GetPricingRules()
+        {
+            return this.pricingRuleRepository.GetAll();
+        }
+
         public IPricingRule AddPricingRule(User user, AddPricingRule pricingRuleRequest)
         {
             if (user == null)
