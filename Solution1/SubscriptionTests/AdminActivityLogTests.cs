@@ -48,8 +48,30 @@ namespace SubscriptionTests
                 DateTime.Now,
                 "Added Coffee Product."));
 
-            List<ActivityLogEntry> logs = activityLogRepository.GetAll();
+            List<ActivityLogEntry> logs = activityLogHandler.GetAll(systemAdministrator);
             Assert.That(logs.Count, Is.EqualTo(2));
+        }
+
+        [Test]
+        public void ExceptioanlCaseCustomerViewAll()
+        {
+            activityLogRepository.Add(new ActivityLogEntry(
+                Guid.NewGuid(),
+                customer.ID,
+                customer.Email,
+                "Create Subscription",
+                DateTime.Now,
+                "Customer created subscription."));
+
+            activityLogRepository.Add(new ActivityLogEntry(
+                Guid.NewGuid(),
+                supplier.ID,
+                supplier.Email,
+                "Add CoffeeProduct",
+                DateTime.Now,
+                "Added Coffee Product."));
+
+            Assert.Throws<Exception>(() => activityLogHandler.GetAll(customer));
         }
     }
 }

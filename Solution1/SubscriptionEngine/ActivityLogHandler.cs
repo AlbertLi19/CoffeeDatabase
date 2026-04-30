@@ -29,8 +29,13 @@ namespace SubscriptionEngine
             return activityLogs.GetByUserID(user.ID);
         }
 
-        public List<ActivityLogEntry> GetAll()
+        public List<ActivityLogEntry> GetAll(User user)
         {
+            if (user.Role != UserRole.SystemAdministrator)
+            {
+                throw new Exception("User must be system administrator to view all roles.");
+            }
+
             return activityLogs.GetAll();
         }
     }
