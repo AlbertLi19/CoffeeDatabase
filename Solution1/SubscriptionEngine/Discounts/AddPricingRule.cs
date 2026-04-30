@@ -34,7 +34,5 @@ namespace SubscriptionEngine.Discounts
         /// Gets or sets the end date for the period or event.
         /// </summary>
         public DateTime EndDate { get; set; }
-
-
     }
 }

@@ -1,9 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿// <copyright file="ActivityLogEntry.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionEngine
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Text;
+
     /// <summary>
     /// Represents activity log entry.
     /// </summary>
@@ -13,15 +17,15 @@ namespace SubscriptionEngine
         /// Initializes a new instance of the <see cref="ActivityLogEntry"/> class.
         /// </summary>
         /// <param name="id">The id.</param>
-        /// <param name="UserID">The user id.</param>
+        /// <param name="userID">The user id.</param>
         /// <param name="userEmail">The user email.</param>
         /// <param name="activity">The activity.</param>
         /// <param name="dateTime">The date time.</param>
         /// <param name="description">The description.</param>
-        public ActivityLogEntry(Guid id, Guid UserID, string userEmail, string activity, DateTime dateTime, string description)
+        public ActivityLogEntry(Guid id, Guid userID, string userEmail, string activity, DateTime dateTime, string description)
         {
             this.ID = id;
-            this.UserID = UserID;
+            this.UserID = userID;
             this.UserEmail = userEmail;
             this.Activity = activity;
             this.Time = dateTime;
@@ -47,6 +51,7 @@ namespace SubscriptionEngine
         /// Gets or sets the activity.
         /// </summary>
         public string Activity { get; set; }
+
         /// <summary>
         /// Gets or sets the time.
         /// </summary>

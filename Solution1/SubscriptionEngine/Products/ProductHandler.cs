@@ -1,10 +1,14 @@
-﻿using SubscriptionEngine.Repositories;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿// <copyright file="ProductHandler.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionEngine.Products
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Text;
+    using SubscriptionEngine.Repositories;
+
     /// <summary>
     /// Represents product handler.
     /// </summary>
@@ -54,7 +58,7 @@ namespace SubscriptionEngine.Products
                 throw new Exception("only suppliers can add coffee products");
             }
 
-            ValidateAddCoffee(coffeeRequest);
+            this.ValidateAddCoffee(coffeeRequest);
 
             CoffeeProduct coffeeProduct = new CoffeeProduct(
                 coffeeRequest.SupplierGuid,
@@ -67,7 +71,6 @@ namespace SubscriptionEngine.Products
             this.productRepository.Add(coffeeProduct);
             this.LogActivity(user, coffeeProduct);
             return coffeeProduct;
-
         }
 
         /// <summary>

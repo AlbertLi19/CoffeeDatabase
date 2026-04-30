@@ -1,13 +1,17 @@
-using SubscriptionEngine;
-using SubscriptionEngine.AccountManagement;
-using SubscriptionEngine.Authentication;
-using SubscriptionEngine.Discounts;
-using SubscriptionEngine.Products;
-using SubscriptionEngine.Repositories;
-using SubscriptionEngine.Subscriptions;
+// <copyright file="Program.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionUI
 {
+    using SubscriptionEngine;
+    using SubscriptionEngine.AccountManagement;
+    using SubscriptionEngine.Authentication;
+    using SubscriptionEngine.Discounts;
+    using SubscriptionEngine.Products;
+    using SubscriptionEngine.Repositories;
+    using SubscriptionEngine.Subscriptions;
+
     /// <summary>
     /// Represents program.
     /// </summary>

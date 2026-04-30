@@ -1,16 +1,20 @@
-﻿using SubscriptionEngine;
-using SubscriptionEngine.Products;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
-using System.Linq;
+﻿// <copyright file="AddCoffeeForm.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionUI
 {
+    using System;
+    using System.Collections.Generic;
+    using System.ComponentModel;
+    using System.Data;
+    using System.Drawing;
+    using System.Linq;
+    using System.Text;
+    using System.Windows.Forms;
+    using SubscriptionEngine;
+    using SubscriptionEngine.Products;
+
     /// <summary>
     /// Represents add coffee form.
     /// </summary>
@@ -28,7 +32,7 @@ namespace SubscriptionUI
         public AddCoffeeForm(WinFormsApplicationContext context)
         {
             this.applicationContext = context;
-            InitializeComponent();
+            this.InitializeComponent();
             this.LoadRoastTypes();
         }
 
@@ -47,7 +51,7 @@ namespace SubscriptionUI
                     throw new Exception("No user logged in.");
                 }
 
-                AddCoffee coffeeRequest = BuildCoffeeRequest();
+                AddCoffee coffeeRequest = this.BuildCoffeeRequest();
                 CoffeeProduct coffeeProduct = this.applicationContext.ProductHandler.AddCoffee(currentUser, coffeeRequest);
                 MessageBox.Show($"Coffee '{coffeeProduct.Name}' added successfully", "Success", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.Close();
@@ -75,7 +79,7 @@ namespace SubscriptionUI
                 Roast = roastType,
                 FlavorNotes = flavorNotes,
                 BagSize = bagSizes,
-                PricePerSize = double.TryParse(this.PricePerSizeTextBox.Text, out double price) ? price : throw new Exception("Invalid price per size.")
+                PricePerSize = double.TryParse(this.PricePerSizeTextBox.Text, out double price) ? price : throw new Exception("Invalid price per size."),
             };
             return coffeeRequest;
         }

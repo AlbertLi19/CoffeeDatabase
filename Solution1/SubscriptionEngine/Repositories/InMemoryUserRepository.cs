@@ -1,9 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿// <copyright file="InMemoryUserRepository.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionEngine.Repositories
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Text;
+
     /// <summary>
     /// Represents in memory user repository.
     /// </summary>
@@ -20,7 +24,7 @@ namespace SubscriptionEngine.Repositories
         /// <param name="user">The user.</param>
         public void Add(User user)
         {
-            users.Add(user);
+            this.users.Add(user);
         }
 
         /// <summary>
@@ -73,7 +77,7 @@ namespace SubscriptionEngine.Repositories
         /// <returns>The result of the get all users operation.</returns>
         public List<User> GetAllUsers()
         {
-            return users;
+            return this.users;
         }
     }
 }

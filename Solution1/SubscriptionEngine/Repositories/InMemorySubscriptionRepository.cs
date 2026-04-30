@@ -1,9 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿// <copyright file="InMemorySubscriptionRepository.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionEngine.Repositories
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Text;
+
     /// <summary>
     /// Represents in memory subscription repository.
     /// </summary>
@@ -20,7 +24,7 @@ namespace SubscriptionEngine.Repositories
         /// <param name="subscription">The subscription.</param>
         public void Add(Subscription subscription)
         {
-            subscriptions.Add(subscription);
+            this.subscriptions.Add(subscription);
         }
 
         /// <summary>
@@ -46,7 +50,7 @@ namespace SubscriptionEngine.Repositories
         /// <returns>The result of the get all operation.</returns>
         public List<Subscription> GetAll()
         {
-            return subscriptions;
+            return this.subscriptions;
         }
 
         /// <summary>
@@ -56,7 +60,7 @@ namespace SubscriptionEngine.Repositories
         /// <returns>The result of the get by customer id operation.</returns>
         public List<Subscription> GetByCustomerID(Guid customerID)
         {
-            return subscriptions.Where(s => s.CustomerID == customerID).ToList();
+            return this.subscriptions.Where(s => s.CustomerID == customerID).ToList();
         }
     }
 }

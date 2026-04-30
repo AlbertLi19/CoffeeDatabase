@@ -1,13 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿// <copyright file="SupplierDashboardControl.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionUI
 {
+    using System;
+    using System.Collections.Generic;
+    using System.ComponentModel;
+    using System.Data;
+    using System.Drawing;
+    using System.Text;
+    using System.Windows.Forms;
+
     /// <summary>
     /// Represents supplier dashboard control.
     /// </summary>
@@ -25,7 +29,7 @@ namespace SubscriptionUI
         public SupplierDashboardControl(WinFormsApplicationContext applicationContext)
         {
             this.applicationContext = applicationContext;
-            InitializeComponent();
+            this.InitializeComponent();
         }
 
         /// <summary>

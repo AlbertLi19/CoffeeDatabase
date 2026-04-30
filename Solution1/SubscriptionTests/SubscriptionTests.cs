@@ -1,13 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using NUnit.Framework;
-using SubscriptionEngine;
-using SubscriptionEngine.Repositories;
-using SubscriptionEngine.Subscriptions;
+﻿// <copyright file="SubscriptionTests.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionTests
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Text;
+    using NUnit.Framework;
+    using SubscriptionEngine;
+    using SubscriptionEngine.Repositories;
+    using SubscriptionEngine.Subscriptions;
+
     /// <summary>
     /// Represents subscription tests.
     /// </summary>
@@ -59,20 +63,20 @@ namespace SubscriptionTests
         [SetUp]
         public void Setup()
         {
-            subscriptionRepository = new InMemorySubscriptionRepository();
-            activityLogRepository = new InMemoryActivityLogRepository();
-            productRepository = new InMemoryProductRepository();
-            subscriptionHandler = new SubscriptionHandler(subscriptionRepository, activityLogRepository, productRepository);
-            customer = new Customer("Test Customer", new DateTime(2000, 1, 1), "test@example.com", "address", "paymentinfo");
-            supplier = new Supplier("Test Supplier", new DateTime(2000, 1, 1), "supplier@example.com", "address", "paymentinfo");
+            this.subscriptionRepository = new InMemorySubscriptionRepository();
+            this.activityLogRepository = new InMemoryActivityLogRepository();
+            this.productRepository = new InMemoryProductRepository();
+            this.subscriptionHandler = new SubscriptionHandler(this.subscriptionRepository, this.activityLogRepository, this.productRepository);
+            this.customer = new Customer("Test Customer", new DateTime(2000, 1, 1), "test@example.com", "address", "paymentinfo");
+            this.supplier = new Supplier("Test Supplier", new DateTime(2000, 1, 1), "supplier@example.com", "address", "paymentinfo");
 
-            coffeeProduct = new CoffeeProduct(supplier.ID, "Test Coffee", "Origin", SubscriptionEngine.Products.RoastType.Medium, new List<string> { "Nutty", "Hazelnut"}, new List<int> { 16, 24 }, 15.5);
-            request = new AddSubscription
+            this.coffeeProduct = new CoffeeProduct(this.supplier.ID, "Test Coffee", "Origin", SubscriptionEngine.Products.RoastType.Medium, new List<string> { "Nutty", "Hazelnut" }, new List<int> { 16, 24 }, 15.5);
+            this.request = new AddSubscription
             {
                 SelectionStrategy = CoffeeSelectionStrategy.Recommendation,
                 BagSize = 16,
                 DeliveryFrequency = DeliveryFrequency.Monthly,
-                StartDate = DateTime.UtcNow
+                StartDate = DateTime.Now,
             };
         }
 
@@ -82,9 +86,9 @@ namespace SubscriptionTests
         [Test]
         public void NormalCaseAddSubscription()
         {
-            Subscription subscription = subscriptionHandler.AddSubscription(customer, request);
+            Subscription subscription = this.subscriptionHandler.AddSubscription(this.customer, this.request);
             Assert.That(subscription, Is.Not.Null);
-            Assert.That(subscription.CustomerID, Is.EqualTo(customer.ID));
+            Assert.That(subscription.CustomerID, Is.EqualTo(this.customer.ID));
             Assert.That(subscription.SelectionStrategy, Is.EqualTo(CoffeeSelectionStrategy.Recommendation));
             Assert.That(subscription.BagSize, Is.EqualTo(16));
             Assert.That(subscription.DeliveryFrequency, Is.EqualTo(DeliveryFrequency.Monthly));
@@ -97,7 +101,7 @@ namespace SubscriptionTests
         [Test]
         public void ExceptionalCaseSupplierAddSubscription()
         {
-            Assert.Throws<Exception>(() => subscriptionHandler.AddSubscription(supplier, request));
+            Assert.Throws<Exception>(() => this.subscriptionHandler.AddSubscription(this.supplier, this.request));
         }
 
         /// <summary>
@@ -106,8 +110,8 @@ namespace SubscriptionTests
         [Test]
         public void NormalCaseAddSubscriptionActivityLog()
         {
-            Subscription subscription = subscriptionHandler.AddSubscription(customer, request);
-            List<ActivityLogEntry> logs = activityLogRepository.GetByUserID(customer.ID);
+            Subscription subscription = this.subscriptionHandler.AddSubscription(this.customer, this.request);
+            List<ActivityLogEntry> logs = this.activityLogRepository.GetByUserID(this.customer.ID);
             Assert.That(logs.Count, Is.EqualTo(1));
             Assert.That(logs[0].Activity, Is.EqualTo("Subscription Created"));
         }
@@ -118,7 +122,7 @@ namespace SubscriptionTests
         [Test]
         public void NormalCaseModifySubscription()
         {
-            Subscription subscription = subscriptionHandler.AddSubscription(customer, request);
+            Subscription subscription = this.subscriptionHandler.AddSubscription(this.customer, this.request);
             ModifySubscription modifySubscription = new ModifySubscription
             {
                 SubscriptionID = subscription.ID,
@@ -127,11 +131,11 @@ namespace SubscriptionTests
                 DeliveryFrequency = DeliveryFrequency.Biweekly,
                 IsActive = false,
             };
-            subscriptionHandler.ModifySubscription(customer, modifySubscription);
-            Subscription modifiedSubscription = subscriptionRepository.GetBySubscriptionID(subscription.ID);
+            this.subscriptionHandler.ModifySubscription(this.customer, modifySubscription);
+            Subscription modifiedSubscription = this.subscriptionRepository.GetBySubscriptionID(subscription.ID);
             Assert.That(modifiedSubscription, Is.Not.Null);
             Assert.That(modifiedSubscription.ID, Is.EqualTo(subscription.ID));
-            Assert.That(modifiedSubscription.CustomerID, Is.EqualTo(customer.ID));
+            Assert.That(modifiedSubscription.CustomerID, Is.EqualTo(this.customer.ID));
             Assert.That(modifiedSubscription.SelectionStrategy, Is.EqualTo(CoffeeSelectionStrategy.Mix));
             Assert.That(modifiedSubscription.BagSize, Is.EqualTo(24));
             Assert.That(modifiedSubscription.DeliveryFrequency, Is.EqualTo(DeliveryFrequency.Biweekly));
@@ -144,7 +148,7 @@ namespace SubscriptionTests
         [Test]
         public void ExceptionalCaseOtherUserModifySubscription()
         {
-            Subscription subscription = subscriptionHandler.AddSubscription(customer, request);
+            Subscription subscription = this.subscriptionHandler.AddSubscription(this.customer, this.request);
             ModifySubscription modifySubscription = new ModifySubscription
             {
                 SubscriptionID = subscription.ID,
@@ -154,7 +158,7 @@ namespace SubscriptionTests
                 IsActive = false,
             };
             Customer otherCustomer = new Customer("Other Customer", new DateTime(2000, 1, 1), "other@example.com", "fakeaddress", "fakecard");
-            Assert.Throws<Exception>(() => subscriptionHandler.ModifySubscription(otherCustomer, modifySubscription));
+            Assert.Throws<Exception>(() => this.subscriptionHandler.ModifySubscription(otherCustomer, modifySubscription));
         }
 
         /// <summary>
@@ -163,7 +167,7 @@ namespace SubscriptionTests
         [Test]
         public void NormalCaseModifySubscriptionActivityLog()
         {
-            Subscription subscription = subscriptionHandler.AddSubscription(customer, request);
+            Subscription subscription = this.subscriptionHandler.AddSubscription(this.customer, this.request);
             ModifySubscription modifySubscription = new ModifySubscription
             {
                 SubscriptionID = subscription.ID,
@@ -172,8 +176,8 @@ namespace SubscriptionTests
                 DeliveryFrequency = DeliveryFrequency.Biweekly,
                 IsActive = false,
             };
-            subscriptionHandler.ModifySubscription(customer, modifySubscription);
-            List<ActivityLogEntry> logs = activityLogRepository.GetByUserID(customer.ID);
+            this.subscriptionHandler.ModifySubscription(this.customer, modifySubscription);
+            List<ActivityLogEntry> logs = this.activityLogRepository.GetByUserID(this.customer.ID);
             Assert.That(logs.Count, Is.EqualTo(2));
             Assert.That(logs[1].Activity, Is.EqualTo("Subscription Modified"));
         }

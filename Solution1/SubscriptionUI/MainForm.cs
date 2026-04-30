@@ -1,3 +1,7 @@
+// <copyright file="MainForm.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
+
 namespace SubscriptionUI
 {
     /// <summary>
@@ -17,7 +21,7 @@ namespace SubscriptionUI
         public MainForm(WinFormsApplicationContext winFormsApplicationContext)
         {
             this.applicationContext = winFormsApplicationContext;
-            InitializeComponent();
+            this.InitializeComponent();
         }
 
         /// <summary>

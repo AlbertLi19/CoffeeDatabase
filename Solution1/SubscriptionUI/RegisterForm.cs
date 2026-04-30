@@ -1,15 +1,19 @@
-﻿using SubscriptionEngine;
-using SubscriptionEngine.AccountManagement;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿// <copyright file="RegisterForm.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionUI
 {
+    using System;
+    using System.Collections.Generic;
+    using System.ComponentModel;
+    using System.Data;
+    using System.Drawing;
+    using System.Text;
+    using System.Windows.Forms;
+    using SubscriptionEngine;
+    using SubscriptionEngine.AccountManagement;
+
     /// <summary>
     /// Represents register form.
     /// </summary>
@@ -27,7 +31,7 @@ namespace SubscriptionUI
         public RegisterForm(WinFormsApplicationContext winFormsApplicationContext)
         {
             this.winFormsApplicationContext = winFormsApplicationContext;
-            InitializeComponent();
+            this.InitializeComponent();
             this.LoadRoles();
         }
 

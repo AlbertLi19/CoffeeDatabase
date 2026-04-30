@@ -1,14 +1,18 @@
-﻿using SubscriptionEngine;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿// <copyright file="SystemAdministratorDashboardControl.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionUI
 {
+    using System;
+    using System.Collections.Generic;
+    using System.ComponentModel;
+    using System.Data;
+    using System.Drawing;
+    using System.Text;
+    using System.Windows.Forms;
+    using SubscriptionEngine;
+
     /// <summary>
     /// Represents system administrator dashboard control.
     /// </summary>
@@ -26,8 +30,8 @@ namespace SubscriptionUI
         public SystemAdministratorDashboardControl(WinFormsApplicationContext applicationContext)
         {
             this.applicationContext = applicationContext;
-            InitializeComponent();
-            LoadActivityHistory();
+            this.InitializeComponent();
+            this.LoadActivityHistory();
         }
 
         /// <summary>
@@ -45,7 +49,7 @@ namespace SubscriptionUI
                 Action = log.Activity,
                 Description = log.Description,
             }).ToList();
-            
+
             this.AdminLogsDataGridView.DataSource = rows;
         }
     }

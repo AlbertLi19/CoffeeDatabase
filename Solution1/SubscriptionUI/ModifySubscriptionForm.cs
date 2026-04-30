@@ -1,15 +1,19 @@
-﻿using SubscriptionEngine;
-using SubscriptionEngine.Subscriptions;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿// <copyright file="ModifySubscriptionForm.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionUI
 {
+    using System;
+    using System.Collections.Generic;
+    using System.ComponentModel;
+    using System.Data;
+    using System.Drawing;
+    using System.Text;
+    using System.Windows.Forms;
+    using SubscriptionEngine;
+    using SubscriptionEngine.Subscriptions;
+
     /// <summary>
     /// Represents modify subscription form.
     /// </summary>
@@ -32,7 +36,7 @@ namespace SubscriptionUI
         public ModifySubscriptionForm(WinFormsApplicationContext applicationContext)
         {
             this.applicationContext = applicationContext;
-            InitializeComponent();
+            this.InitializeComponent();
             this.LoadFormData();
         }
 
@@ -41,7 +45,7 @@ namespace SubscriptionUI
         /// </summary>
         private void LoadFormData()
         {
-            User user = applicationContext.CurrentUser;
+            User user = this.applicationContext.CurrentUser;
             if (user == null)
             {
                 MessageBox.Show("No user logged in. Please log in to modify a subscription.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
@@ -49,10 +53,10 @@ namespace SubscriptionUI
                 return;
             }
 
-            subscriptions = applicationContext.SubscriptionHandler.GetSubscriptionsForUser(user);
-            SubscriptionComboBox.DataSource = subscriptions;
-            SubscriptionComboBox.DisplayMember = "GetDetails";
-            SubscriptionComboBox.ValueMember = "GetDetails";
+            this.subscriptions = this.applicationContext.SubscriptionHandler.GetSubscriptionsForUser(user);
+            this.SubscriptionComboBox.DataSource = this.subscriptions;
+            this.SubscriptionComboBox.DisplayMember = "GetDetails";
+            this.SubscriptionComboBox.ValueMember = "GetDetails";
 
             this.SelectionStrategyComboBox.DataSource = Enum.GetValues(typeof(CoffeeSelectionStrategy));
 
@@ -68,20 +72,20 @@ namespace SubscriptionUI
         {
             try
             {
-                User user = applicationContext.CurrentUser;
+                User user = this.applicationContext.CurrentUser;
                 if (user == null)
                 {
                     throw new Exception("No user logged in. Please log in to modify a subscription.");
                 }
 
-                Subscription selectedSubscription = (Subscription)SubscriptionComboBox.SelectedItem;
+                Subscription selectedSubscription = (Subscription)this.SubscriptionComboBox.SelectedItem;
 
                 if (selectedSubscription == null)
                 {
                     throw new Exception("No subscription selected. Please select a subscription to modify.");
                 }
 
-                if (!int.TryParse(BagSizeTextBox.Text, out int bagSize))
+                if (!int.TryParse(this.BagSizeTextBox.Text, out int bagSize))
                 {
                     throw new Exception("Invalid bag size. Please enter a valid number.");
                 }
@@ -89,10 +93,10 @@ namespace SubscriptionUI
                 ModifySubscription request = new ModifySubscription()
                 {
                     SubscriptionID = selectedSubscription.ID,
-                    CoffeeSelectionStrategy = (CoffeeSelectionStrategy)SelectionStrategyComboBox.SelectedItem,
+                    CoffeeSelectionStrategy = (CoffeeSelectionStrategy)this.SelectionStrategyComboBox.SelectedItem,
                     BagSize = bagSize,
-                    DeliveryFrequency = (DeliveryFrequency)DeliveryFrequencyComboBox.SelectedItem,
-                    IsActive = SubscriptionActiveCheckBox.Checked
+                    DeliveryFrequency = (DeliveryFrequency)this.DeliveryFrequencyComboBox.SelectedItem,
+                    IsActive = this.SubscriptionActiveCheckBox.Checked,
                 };
 
                 this.applicationContext.SubscriptionHandler.ModifySubscription(user, request);
@@ -122,7 +126,7 @@ namespace SubscriptionUI
         /// </summary>
         private void LoadSubscription()
         {
-            Subscription selectedSubscription = (Subscription)SubscriptionComboBox.SelectedItem;
+            Subscription selectedSubscription = (Subscription)this.SubscriptionComboBox.SelectedItem;
             if (selectedSubscription != null)
             {
                 this.SelectionStrategyComboBox.SelectedItem = selectedSubscription.SelectionStrategy;

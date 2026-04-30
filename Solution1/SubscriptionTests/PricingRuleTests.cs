@@ -1,13 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using NUnit.Framework;
-using SubscriptionEngine;
-using SubscriptionEngine.Discounts;
-using SubscriptionEngine.Repositories;
+﻿// <copyright file="PricingRuleTests.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionTests
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Text;
+    using NUnit.Framework;
+    using SubscriptionEngine;
+    using SubscriptionEngine.Discounts;
+    using SubscriptionEngine.Repositories;
+
     /// <summary>
     /// Represents pricing rule tests.
     /// </summary>
@@ -39,11 +43,10 @@ namespace SubscriptionTests
         [SetUp]
         public void Setup()
         {
-            pricingRuleRepository = new InMemoryPricingRuleRepository();
-            activityLogRepository = new InMemoryActivityLogRepository();
-            pricingRuleHandler = new PricingRuleHandler(pricingRuleRepository, activityLogRepository);
-            subscriptionManager = new SubscriptionManager("Subscription Manager", new DateTime(2000, 1, 1), "submanager@gmail.com", "fakeaddress", "fakecard");
-
+            this.pricingRuleRepository = new InMemoryPricingRuleRepository();
+            this.activityLogRepository = new InMemoryActivityLogRepository();
+            this.pricingRuleHandler = new PricingRuleHandler(this.pricingRuleRepository, this.activityLogRepository);
+            this.subscriptionManager = new SubscriptionManager("Subscription Manager", new DateTime(2000, 1, 1), "submanager@gmail.com", "fakeaddress", "fakecard");
         }
 
         /// <summary>
@@ -60,10 +63,10 @@ namespace SubscriptionTests
                 EndDate = DateTime.MinValue,
             };
 
-            IPricingRule rule = pricingRuleHandler.AddPricingRule(subscriptionManager, ruleRequest);
+            IPricingRule rule = this.pricingRuleHandler.AddPricingRule(this.subscriptionManager, ruleRequest);
             Assert.That(rule.Name, Is.EqualTo("Test Discount"));
             Assert.That(rule.DiscountPercent, Is.EqualTo(20.0));
-            Assert.That(pricingRuleRepository.GetAll().Count, Is.EqualTo(1));
+            Assert.That(this.pricingRuleRepository.GetAll().Count, Is.EqualTo(1));
         }
 
         /// <summary>
@@ -82,7 +85,7 @@ namespace SubscriptionTests
 
             Customer customer = new Customer("Test customer", new DateTime(2000, 1, 1), "customer@gmail.com", "testaddress", "fakepayment");
 
-            Assert.Throws<Exception>(() => pricingRuleHandler.AddPricingRule(customer, ruleRequest));
+            Assert.Throws<Exception>(() => this.pricingRuleHandler.AddPricingRule(customer, ruleRequest));
         }
 
         /// <summary>
@@ -99,8 +102,8 @@ namespace SubscriptionTests
                 EndDate = DateTime.MinValue,
             };
 
-            IPricingRule rule = pricingRuleHandler.AddPricingRule(subscriptionManager, ruleRequest);
-            List<ActivityLogEntry> logs = activityLogRepository.GetByUserID(subscriptionManager.ID);
+            IPricingRule rule = this.pricingRuleHandler.AddPricingRule(this.subscriptionManager, ruleRequest);
+            List<ActivityLogEntry> logs = this.activityLogRepository.GetByUserID(this.subscriptionManager.ID);
             Assert.That(logs, Has.Count.EqualTo(1));
             Assert.That(logs[0].Activity, Is.EqualTo("Added pricing rule"));
         }

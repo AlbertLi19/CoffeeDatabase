@@ -1,14 +1,18 @@
-﻿using SubscriptionEngine;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿// <copyright file="LoginForm.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionUI
 {
+    using System;
+    using System.Collections.Generic;
+    using System.ComponentModel;
+    using System.Data;
+    using System.Drawing;
+    using System.Text;
+    using System.Windows.Forms;
+    using SubscriptionEngine;
+
     /// <summary>
     /// Represents login form.
     /// </summary>
@@ -26,7 +30,7 @@ namespace SubscriptionUI
         public LoginForm(WinFormsApplicationContext applicationContext)
         {
             this.applicationContext = applicationContext;
-            InitializeComponent();
+            this.InitializeComponent();
         }
 
         /// <summary>

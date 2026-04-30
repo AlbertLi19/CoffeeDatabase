@@ -1,10 +1,14 @@
-﻿using SubscriptionEngine.Repositories;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿// <copyright file="SubscriptionHandler.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionEngine.Subscriptions
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Text;
+    using SubscriptionEngine.Repositories;
+
     /// <summary>
     /// Represents subscription handler.
     /// </summary>
@@ -68,9 +72,29 @@ namespace SubscriptionEngine.Subscriptions
                 request.BagSize,
                 request.DeliveryFrequency,
                 request.StartDate);
-            subscriptionRepository.Add(subscription);
+            this.subscriptionRepository.Add(subscription);
             this.AddLog(user, "Subscription Created", $"Added Subscription");
             return subscription;
+        }
+
+        /// <summary>
+        /// Executes the get subscriptions for user operation.
+        /// </summary>
+        /// <param name="user">The user.</param>
+        /// <returns>The result of the get subscriptions for user operation.</returns>
+        public List<Subscription> GetSubscriptionsForUser(User user)
+        {
+            if (user == null)
+            {
+                throw new Exception("user cannot be null");
+            }
+
+            if (user.Role != UserRole.Customer)
+            {
+                throw new Exception("only customers have subscriptions");
+            }
+
+            return this.subscriptionRepository.GetByCustomerID(user.ID);
         }
 
         /// <summary>
@@ -96,9 +120,9 @@ namespace SubscriptionEngine.Subscriptions
                 throw new Exception("only customers can modify subscriptions");
             }
 
-            ValidateModifySubscription(modifySubscription);
+            this.ValidateModifySubscription(modifySubscription);
 
-            Subscription subscription = subscriptionRepository.GetBySubscriptionID(modifySubscription.SubscriptionID);
+            Subscription subscription = this.subscriptionRepository.GetBySubscriptionID(modifySubscription.SubscriptionID);
             if (user.ID != subscription.CustomerID)
             {
                 throw new Exception("users can only modify their own subscriptions");
@@ -116,7 +140,6 @@ namespace SubscriptionEngine.Subscriptions
             if (subscription.BagSize != modifySubscription.BagSize)
             {
                 sb.AppendLine($"Bag Size changed from {subscription.BagSize} to {modifySubscription.BagSize}");
-
 
                 subscription.ChangeBagSize(modifySubscription.BagSize);
             }
@@ -213,26 +236,6 @@ namespace SubscriptionEngine.Subscriptions
             {
                 throw new Exception("invalid delivery frequency");
             }
-        }
-
-        /// <summary>
-        /// Executes the get subscriptions for user operation.
-        /// </summary>
-        /// <param name="user">The user.</param>
-        /// <returns>The result of the get subscriptions for user operation.</returns>
-        public List<Subscription> GetSubscriptionsForUser(User user)
-        {
-            if (user == null)
-            {
-                throw new Exception("user cannot be null");
-            }
-
-            if (user.Role != UserRole.Customer)
-            {
-                throw new Exception("only customers have subscriptions");
-            }
-
-            return subscriptionRepository.GetByCustomerID(user.ID);
         }
     }
 }

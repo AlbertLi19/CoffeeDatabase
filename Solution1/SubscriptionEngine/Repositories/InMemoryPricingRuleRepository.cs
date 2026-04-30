@@ -1,9 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿// <copyright file="InMemoryPricingRuleRepository.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionEngine.Repositories
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Text;
+
     /// <summary>
     /// Represents in memory pricing rule repository.
     /// </summary>
@@ -20,13 +24,16 @@ namespace SubscriptionEngine.Repositories
         /// <param name="pricingRule">The pricing rule.</param>
         public void Add(IPricingRule pricingRule)
         {
-            pricingRules.Add(pricingRule);
+            this.pricingRules.Add(pricingRule);
         }
 
         /// <summary>
         /// Executes the get all operation.
         /// </summary>
         /// <returns>The result of the get all operation.</returns>
-        public List<IPricingRule> GetAll() { return pricingRules; }
+        public List<IPricingRule> GetAll()
+        {
+            return this.pricingRules;
+        }
     }
 }

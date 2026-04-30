@@ -1,9 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿// <copyright file="User.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionEngine
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Text;
+
     /// <summary>
     /// Represents user.
     /// </summary>
@@ -19,23 +23,23 @@ namespace SubscriptionEngine
         /// <param name="paymentInfo">The payment info.</param>
         protected User(string name, DateTime dob, string email, string address, string paymentInfo)
         {
-            ID = Guid.NewGuid();
-            Name = name;
-            Dob = dob;
-            Email = email;
-            Address = address;
-            PaymentInfo = paymentInfo;
+            this.ID = Guid.NewGuid();
+            this.Name = name;
+            this.Dob = dob;
+            this.Email = email;
+            this.Address = address;
+            this.PaymentInfo = paymentInfo;
         }
 
         /// <summary>
         /// Gets the id.
         /// </summary>
-        public Guid ID { get;}
+        public Guid ID { get; }
 
         /// <summary>
         /// Gets the name.
         /// </summary>
-        public string Name { get;}
+        public string Name { get; }
 
         /// <summary>
         /// Gets the dob.
@@ -61,6 +65,5 @@ namespace SubscriptionEngine
         /// Gets the role.
         /// </summary>
         public abstract UserRole Role { get; }
-
     }
 }

@@ -1,12 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using NUnit.Framework;
-using SubscriptionEngine;
-using SubscriptionEngine.Repositories;
+﻿// <copyright file="AdminActivityLogTests.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionTests
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Text;
+    using NUnit.Framework;
+    using SubscriptionEngine;
+    using SubscriptionEngine.Repositories;
+
     /// <summary>
     /// Represents admin activity log tests.
     /// </summary>
@@ -43,11 +47,11 @@ namespace SubscriptionTests
         [SetUp]
         public void Setup()
         {
-            activityLogRepository = new InMemoryActivityLogRepository();
-            activityLogHandler = new ActivityLogHandler(activityLogRepository);
-            systemAdministrator = new SystemAdministrator("System Administrator", new DateTime(2000, 1, 1), "systemadministrator@gmail.com", "fakeaddress", "fakecard");
-            customer = new Customer("Customer", new DateTime(2000, 1, 1), "customer@gmail.com", "fakeaddress", "fakecard");
-            supplier = new Supplier("Supplier", new DateTime(2000, 1, 1), "supplier@gmail.com", "fakeaddress", "fakecard");
+            this.activityLogRepository = new InMemoryActivityLogRepository();
+            this.activityLogHandler = new ActivityLogHandler(this.activityLogRepository);
+            this.systemAdministrator = new SystemAdministrator("System Administrator", new DateTime(2000, 1, 1), "systemadministrator@gmail.com", "fakeaddress", "fakecard");
+            this.customer = new Customer("Customer", new DateTime(2000, 1, 1), "customer@gmail.com", "fakeaddress", "fakecard");
+            this.supplier = new Supplier("Supplier", new DateTime(2000, 1, 1), "supplier@gmail.com", "fakeaddress", "fakecard");
         }
 
         /// <summary>
@@ -56,23 +60,23 @@ namespace SubscriptionTests
         [Test]
         public void NormalCaseAdminViewAll()
         {
-            activityLogRepository.Add(new ActivityLogEntry(
+            this.activityLogRepository.Add(new ActivityLogEntry(
                 Guid.NewGuid(),
-                customer.ID,
-                customer.Email,
+                this.customer.ID,
+                this.customer.Email,
                 "Create Subscription",
                 DateTime.Now,
                 "Customer created subscription."));
 
-            activityLogRepository.Add(new ActivityLogEntry(
+            this.activityLogRepository.Add(new ActivityLogEntry(
                 Guid.NewGuid(),
-                supplier.ID,
-                supplier.Email,
+                this.supplier.ID,
+                this.supplier.Email,
                 "Add CoffeeProduct",
                 DateTime.Now,
                 "Added Coffee Product."));
 
-            List<ActivityLogEntry> logs = activityLogHandler.GetAll(systemAdministrator);
+            List<ActivityLogEntry> logs = this.activityLogHandler.GetAll(this.systemAdministrator);
             Assert.That(logs.Count, Is.EqualTo(2));
         }
 
@@ -80,25 +84,25 @@ namespace SubscriptionTests
         /// Executes the exceptioanl case customer view all operation.
         /// </summary>
         [Test]
-        public void ExceptioanlCaseCustomerViewAll()
+        public void ExceptionalCaseCustomerViewAll()
         {
-            activityLogRepository.Add(new ActivityLogEntry(
+            this.activityLogRepository.Add(new ActivityLogEntry(
                 Guid.NewGuid(),
-                customer.ID,
-                customer.Email,
+                this.customer.ID,
+                this.customer.Email,
                 "Create Subscription",
                 DateTime.Now,
                 "Customer created subscription."));
 
-            activityLogRepository.Add(new ActivityLogEntry(
+            this.activityLogRepository.Add(new ActivityLogEntry(
                 Guid.NewGuid(),
-                supplier.ID,
-                supplier.Email,
+                this.supplier.ID,
+                this.supplier.Email,
                 "Add CoffeeProduct",
                 DateTime.Now,
                 "Added Coffee Product."));
 
-            Assert.Throws<Exception>(() => activityLogHandler.GetAll(customer));
+            Assert.Throws<Exception>(() => this.activityLogHandler.GetAll(this.customer));
         }
     }
 }

@@ -1,14 +1,18 @@
-﻿using SubscriptionEngine;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿// <copyright file="DashboardForm.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionUI
 {
+    using System;
+    using System.Collections.Generic;
+    using System.ComponentModel;
+    using System.Data;
+    using System.Drawing;
+    using System.Text;
+    using System.Windows.Forms;
+    using SubscriptionEngine;
+
     /// <summary>
     /// Represents dashboard form.
     /// </summary>
@@ -26,7 +30,7 @@ namespace SubscriptionUI
         public DashboardForm(WinFormsApplicationContext winFormsApplicationContext)
         {
             this.applicationContext = winFormsApplicationContext;
-            InitializeComponent();
+            this.InitializeComponent();
             this.LoadDashboard();
         }
 
@@ -52,7 +56,6 @@ namespace SubscriptionUI
             this.DashboardPanel.Controls.Clear();
             dashboardControl.Dock = DockStyle.Fill;
             this.DashboardPanel.Controls.Add(dashboardControl);
-
         }
     }
 }

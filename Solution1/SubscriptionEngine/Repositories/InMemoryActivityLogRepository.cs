@@ -1,9 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿// <copyright file="InMemoryActivityLogRepository.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionEngine.Repositories
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Text;
+
     /// <summary>
     /// Represents in memory activity log repository.
     /// </summary>
@@ -20,7 +24,7 @@ namespace SubscriptionEngine.Repositories
         /// <param name="entry">The entry.</param>
         public void Add(ActivityLogEntry entry)
         {
-            activityLogs.Add(entry);
+            this.activityLogs.Add(entry);
         }
 
         /// <summary>
@@ -39,7 +43,7 @@ namespace SubscriptionEngine.Repositories
         /// <returns>The result of the get by user id operation.</returns>
         public List<ActivityLogEntry> GetByUserID(Guid userID)
         {
-            return activityLogs.FindAll(entry => entry.UserID == userID);
+            return this.activityLogs.FindAll(entry => entry.UserID == userID);
         }
     }
 }

@@ -1,38 +1,36 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿// <copyright file="Product.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionEngine
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Text;
+
     /// <summary>
     /// Represents product.
     /// </summary>
-    public abstract class Product
+    /// <remarks>
+    /// Initializes a new instance of the <see cref="Product"/> class.
+    /// </remarks>
+    /// <param name="name">The name.</param>
+    /// <param name="supplierGuid">The supplier guid.</param>
+    public abstract class Product(string name, Guid supplierGuid)
     {
         /// <summary>
         /// Gets the id.
         /// </summary>
-        public Guid ID { get;}
+        public Guid ID { get; } = Guid.NewGuid();
 
         /// <summary>
         /// Gets the supplier guid.
         /// </summary>
-        public Guid SupplierGuid { get;}
+        public Guid SupplierGuid { get; } = supplierGuid;
 
         /// <summary>
-        /// Gets or sets the name.
+        /// Gets the name.
         /// </summary>
-        public string Name { get; private set; }
-
-        /// <summary>
-        /// Initializes a new instance of the <see cref="Product"/> class.
-        /// </summary>
-        /// <param name="name">The name.</param>
-        /// <param name="supplierGuid">The supplier guid.</param>
-        public Product(string name, Guid supplierGuid) {
-            this.ID = Guid.NewGuid();
-            this.SupplierGuid = supplierGuid;
-            this.Name = name;
-        }
+        public string Name { get; private set; } = name;
     }
 }

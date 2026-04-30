@@ -1,15 +1,19 @@
-﻿using SubscriptionEngine;
-using SubscriptionEngine.Discounts;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿// <copyright file="AddPricingRuleForm.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionUI
 {
+    using System;
+    using System.Collections.Generic;
+    using System.ComponentModel;
+    using System.Data;
+    using System.Drawing;
+    using System.Text;
+    using System.Windows.Forms;
+    using SubscriptionEngine;
+    using SubscriptionEngine.Discounts;
+
     /// <summary>
     /// Represents add pricing rule form.
     /// </summary>
@@ -27,8 +31,8 @@ namespace SubscriptionUI
         public AddPricingRuleForm(WinFormsApplicationContext applicationContext)
         {
             this.applicationContext = applicationContext;
-            InitializeComponent();
-            LoadPricingRules();
+            this.InitializeComponent();
+            this.LoadPricingRules();
             this.StartDateTimePicker.Value = DateTime.Today;
             this.EndDateTimePicker.Value = new DateTime(2100, 1, 1);
         }
@@ -50,10 +54,10 @@ namespace SubscriptionUI
 
                 AddPricingRule pricingRuleRequest = new AddPricingRule
                 {
-                    Name = PricingRuleNameTextBox.Text,
-                    DiscountPercentage = decimal.ToDouble(DiscountNumericUpDown.Value),
-                    StartDate = StartDateTimePicker.Value.Date,
-                    EndDate = EndDateTimePicker.Value.Date,
+                    Name = this.PricingRuleNameTextBox.Text,
+                    DiscountPercentage = decimal.ToDouble(this.DiscountNumericUpDown.Value),
+                    StartDate = this.StartDateTimePicker.Value.Date,
+                    EndDate = this.EndDateTimePicker.Value.Date,
                 };
 
                 IPricingRule pricingRule = this.applicationContext.PricingRuleHandler.AddPricingRule(user, pricingRuleRequest);
@@ -65,7 +69,6 @@ namespace SubscriptionUI
             {
                 MessageBox.Show(ex.Message, "Failed adding pricing rule", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
-
         }
 
         /// <summary>

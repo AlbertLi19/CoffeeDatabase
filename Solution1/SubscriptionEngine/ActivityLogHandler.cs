@@ -1,10 +1,14 @@
-﻿using SubscriptionEngine.Repositories;
-using System;
-using System.Collections.Generic;
-using System.Text;
+﻿// <copyright file="ActivityLogHandler.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionEngine
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Text;
+    using SubscriptionEngine.Repositories;
+
     /// <summary>
     /// Represents activity log handler.
     /// </summary>
@@ -41,7 +45,7 @@ namespace SubscriptionEngine
                 throw new Exception("user must be a customer");
             }
 
-            return activityLogs.GetByUserID(user.ID);
+            return this.activityLogs.GetByUserID(user.ID);
         }
 
         /// <summary>
@@ -56,7 +60,7 @@ namespace SubscriptionEngine
                 throw new Exception("User must be system administrator to view all roles.");
             }
 
-            return activityLogs.GetAll();
+            return this.activityLogs.GetAll();
         }
     }
 }

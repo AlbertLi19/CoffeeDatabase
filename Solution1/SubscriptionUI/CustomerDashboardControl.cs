@@ -1,13 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿// <copyright file="CustomerDashboardControl.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionUI
 {
+    using System;
+    using System.Collections.Generic;
+    using System.ComponentModel;
+    using System.Data;
+    using System.Drawing;
+    using System.Text;
+    using System.Windows.Forms;
+
     /// <summary>
     /// Represents customer dashboard control.
     /// </summary>
@@ -25,7 +29,7 @@ namespace SubscriptionUI
         public CustomerDashboardControl(WinFormsApplicationContext applicationContext)
         {
             this.applicationContext = applicationContext;
-            InitializeComponent();
+            this.InitializeComponent();
         }
 
         /// <summary>
@@ -35,7 +39,7 @@ namespace SubscriptionUI
         /// <param name="e">The e.</param>
         private void AddSubscriptionButton_Click(object sender, EventArgs e)
         {
-            AddSubscriptionForm subscriptionForm = new AddSubscriptionForm(applicationContext);
+            AddSubscriptionForm subscriptionForm = new AddSubscriptionForm(this.applicationContext);
             subscriptionForm.ShowDialog();
         }
 
@@ -46,7 +50,7 @@ namespace SubscriptionUI
         /// <param name="e">The e.</param>
         private void ModifySubscriptionButton_Click(object sender, EventArgs e)
         {
-            ModifySubscriptionForm subscriptionForm = new ModifySubscriptionForm(applicationContext);
+            ModifySubscriptionForm subscriptionForm = new ModifySubscriptionForm(this.applicationContext);
             subscriptionForm.ShowDialog();
         }
 
@@ -57,7 +61,7 @@ namespace SubscriptionUI
         /// <param name="e">The e.</param>
         private void ShowLogsButton_Click(object sender, EventArgs e)
         {
-            CustomerActivityLogForm customerActivityLogForm = new CustomerActivityLogForm(applicationContext);
+            CustomerActivityLogForm customerActivityLogForm = new CustomerActivityLogForm(this.applicationContext);
             customerActivityLogForm.ShowDialog();
         }
     }

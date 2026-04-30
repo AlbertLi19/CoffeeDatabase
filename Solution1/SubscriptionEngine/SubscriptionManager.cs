@@ -1,9 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿// <copyright file="SubscriptionManager.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionEngine
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Text;
+
     /// <summary>
     /// Represents subscription manager.
     /// </summary>
@@ -17,7 +21,8 @@ namespace SubscriptionEngine
         /// <param name="email">The email.</param>
         /// <param name="address">The address.</param>
         /// <param name="paymentInfo">The payment info.</param>
-        public SubscriptionManager(string name, DateTime dob, string email, string address, string paymentInfo) : base(name, dob, email, address, paymentInfo)
+        public SubscriptionManager(string name, DateTime dob, string email, string address, string paymentInfo)
+            : base(name, dob, email, address, paymentInfo)
         {
         }
 

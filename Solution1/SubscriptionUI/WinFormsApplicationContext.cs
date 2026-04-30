@@ -1,16 +1,19 @@
-﻿using SubscriptionEngine;
-using SubscriptionEngine.AccountManagement;
-using SubscriptionEngine.Authentication;
-using SubscriptionEngine.Discounts;
-using SubscriptionEngine.Products;
-using SubscriptionEngine.Subscriptions;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
+﻿// <copyright file="WinFormsApplicationContext.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionUI
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Text;
+    using SubscriptionEngine;
+    using SubscriptionEngine.AccountManagement;
+    using SubscriptionEngine.Authentication;
+    using SubscriptionEngine.Discounts;
+    using SubscriptionEngine.Products;
+    using SubscriptionEngine.Subscriptions;
+
     /// <summary>
     /// Represents win forms application context.
     /// </summary>
@@ -25,7 +28,8 @@ namespace SubscriptionUI
         /// <param name="subscriptionHandler">The subscription handler.</param>
         /// <param name="activityLogHandler">The activity log handler.</param>
         /// <param name="pricingRuleHandler">The pricing rule handler.</param>
-        public WinFormsApplicationContext(AccountHandler accountHandler,
+        public WinFormsApplicationContext(
+            AccountHandler accountHandler,
             AuthenticationHandler authenticationHandler,
             ProductHandler productHandler,
             SubscriptionHandler subscriptionHandler,

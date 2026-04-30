@@ -1,13 +1,17 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿// <copyright file="SubscriptionManagerDashboardControl.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionUI
 {
+    using System;
+    using System.Collections.Generic;
+    using System.ComponentModel;
+    using System.Data;
+    using System.Drawing;
+    using System.Text;
+    using System.Windows.Forms;
+
     /// <summary>
     /// Represents subscription manager dashboard control.
     /// </summary>
@@ -25,7 +29,7 @@ namespace SubscriptionUI
         public SubscriptionManagerDashboardControl(WinFormsApplicationContext applicationContext)
         {
             this.applicationContext = applicationContext;
-            InitializeComponent();
+            this.InitializeComponent();
         }
 
         /// <summary>
@@ -35,7 +39,7 @@ namespace SubscriptionUI
         /// <param name="e">The e.</param>
         private void AddPricingRuleButton_Click(object sender, EventArgs e)
         {
-            AddPricingRuleForm addPricingRuleForm = new AddPricingRuleForm(applicationContext);
+            AddPricingRuleForm addPricingRuleForm = new AddPricingRuleForm(this.applicationContext);
             addPricingRuleForm.ShowDialog();
         }
     }

@@ -1,14 +1,18 @@
-﻿using SubscriptionEngine;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿// <copyright file="CustomerActivityLogForm.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionUI
 {
+    using System;
+    using System.Collections.Generic;
+    using System.ComponentModel;
+    using System.Data;
+    using System.Drawing;
+    using System.Text;
+    using System.Windows.Forms;
+    using SubscriptionEngine;
+
     /// <summary>
     /// Represents customer activity log form.
     /// </summary>
@@ -26,8 +30,8 @@ namespace SubscriptionUI
         public CustomerActivityLogForm(WinFormsApplicationContext applicationContext)
         {
             this.applicationContext = applicationContext;
-            InitializeComponent();
-            LoadActivity();
+            this.InitializeComponent();
+            this.LoadActivity();
         }
 
         /// <summary>
@@ -35,12 +39,12 @@ namespace SubscriptionUI
         /// </summary>
         private void LoadActivity()
         {
-            if (applicationContext == null)
+            if (this.applicationContext == null)
             {
                 throw new Exception("Application context cannot be null.");
             }
 
-            User user = applicationContext.CurrentUser;
+            User user = this.applicationContext.CurrentUser;
             if (user == null)
             {
                 throw new Exception("No user logged in. Please log in to view activity log.");
@@ -56,7 +60,7 @@ namespace SubscriptionUI
             {
                 DateAndTime = log.Time,
                 log.Activity,
-                log.Description
+                log.Description,
             }).ToList();
 
             this.UserActivityDataGridView.DataSource = rows;
@@ -69,7 +73,6 @@ namespace SubscriptionUI
         /// <param name="e">The e.</param>
         private void UserActivityDataGridView_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-
         }
     }
 }

@@ -1,14 +1,18 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using NUnit.Framework;
-using SubscriptionEngine;
-using SubscriptionEngine.Authentication;
-using SubscriptionEngine.Products;
-using SubscriptionEngine.Repositories;
+﻿// <copyright file="ProductTests.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionTests
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Text;
+    using NUnit.Framework;
+    using SubscriptionEngine;
+    using SubscriptionEngine.Authentication;
+    using SubscriptionEngine.Products;
+    using SubscriptionEngine.Repositories;
+
     /// <summary>
     /// Represents product tests.
     /// </summary>
@@ -35,9 +39,9 @@ namespace SubscriptionTests
         [SetUp]
         public void Setup()
         {
-            productRepository = new InMemoryProductRepository();
-            activityLogRepository = new InMemoryActivityLogRepository();
-            productHandler = new ProductHandler(productRepository, activityLogRepository);
+            this.productRepository = new InMemoryProductRepository();
+            this.activityLogRepository = new InMemoryActivityLogRepository();
+            this.productHandler = new ProductHandler(this.productRepository, this.activityLogRepository);
         }
 
         /// <summary>
@@ -46,14 +50,14 @@ namespace SubscriptionTests
         [Test]
         public void NormalCaseAddProduct()
         {
-            Supplier supplier = CreateSupplier();
+            Supplier supplier = this.CreateSupplier();
             AddCoffee addCoffeeRequest = this.CreateCoffeeRequest();
             addCoffeeRequest.SupplierGuid = supplier.ID;
-            CoffeeProduct coffee = productHandler.AddCoffee(supplier, addCoffeeRequest);
+            CoffeeProduct coffee = this.productHandler.AddCoffee(supplier, addCoffeeRequest);
             Assert.That(coffee.Name, Is.EqualTo("Ethiopian Yirgacheffe"));
             Assert.That(coffee.SupplierGuid, Is.EqualTo(supplier.ID));
-            Assert.That(productRepository.GetAll(), Has.Count.EqualTo(1));
-            Assert.That(productRepository.GetAll()[0].Name, Is.EqualTo("Ethiopian Yirgacheffe"));
+            Assert.That(this.productRepository.GetAll(), Has.Count.EqualTo(1));
+            Assert.That(this.productRepository.GetAll()[0].Name, Is.EqualTo("Ethiopian Yirgacheffe"));
         }
 
         /// <summary>
@@ -62,11 +66,11 @@ namespace SubscriptionTests
         [Test]
         public void NormalCaseActivityLogEntry()
         {
-            Supplier supplier = CreateSupplier();
+            Supplier supplier = this.CreateSupplier();
             AddCoffee addCoffeeRequest = this.CreateCoffeeRequest();
             addCoffeeRequest.SupplierGuid = supplier.ID;
-            CoffeeProduct coffee = productHandler.AddCoffee(supplier, addCoffeeRequest);
-            List<ActivityLogEntry> logs = activityLogRepository.GetAll();
+            CoffeeProduct coffee = this.productHandler.AddCoffee(supplier, addCoffeeRequest);
+            List<ActivityLogEntry> logs = this.activityLogRepository.GetAll();
             Assert.That(logs, Has.Count.EqualTo(1));
             Assert.That(logs[0].Activity, Is.EqualTo("Add Coffee Product"));
             Assert.That(logs[0].UserEmail, Is.EqualTo(supplier.Email));
@@ -78,10 +82,10 @@ namespace SubscriptionTests
         [Test]
         public void ExceptionalCaseMissingName()
         {
-            Supplier supplier = CreateSupplier();
+            Supplier supplier = this.CreateSupplier();
             AddCoffee addCoffeeRequest = this.CreateCoffeeRequest();
             addCoffeeRequest.Name = string.Empty;
-            Assert.Throws<Exception>(() => productHandler.AddCoffee(supplier, addCoffeeRequest));
+            Assert.Throws<Exception>(() => this.productHandler.AddCoffee(supplier, addCoffeeRequest));
         }
 
         /// <summary>
@@ -90,10 +94,10 @@ namespace SubscriptionTests
         [Test]
         public void ExceptionalCaseMissingBagSize()
         {
-            Supplier supplier = CreateSupplier();
+            Supplier supplier = this.CreateSupplier();
             AddCoffee addCoffeeRequest = this.CreateCoffeeRequest();
             addCoffeeRequest.BagSize.Clear();
-            Assert.Throws<Exception>(() => productHandler.AddCoffee(supplier, addCoffeeRequest));
+            Assert.Throws<Exception>(() => this.productHandler.AddCoffee(supplier, addCoffeeRequest));
         }
 
         /// <summary>
@@ -102,9 +106,9 @@ namespace SubscriptionTests
         [Test]
         public void ExceptionalCaseCustomerAddsProduct()
         {
-            Customer customer = CreateCustomer();
+            Customer customer = this.CreateCustomer();
             AddCoffee addCoffeeRequest = this.CreateCoffeeRequest();
-            Assert.Throws<Exception>(() => productHandler.AddCoffee(customer, addCoffeeRequest));
+            Assert.Throws<Exception>(() => this.productHandler.AddCoffee(customer, addCoffeeRequest));
         }
 
         /// <summary>

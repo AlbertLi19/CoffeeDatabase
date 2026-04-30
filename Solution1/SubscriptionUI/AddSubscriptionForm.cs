@@ -1,15 +1,19 @@
-﻿using SubscriptionEngine;
-using SubscriptionEngine.Subscriptions;
-using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Text;
-using System.Windows.Forms;
+﻿// <copyright file="AddSubscriptionForm.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionUI
 {
+    using System;
+    using System.Collections.Generic;
+    using System.ComponentModel;
+    using System.Data;
+    using System.Drawing;
+    using System.Text;
+    using System.Windows.Forms;
+    using SubscriptionEngine;
+    using SubscriptionEngine.Subscriptions;
+
     /// <summary>
     /// Represents add subscription form.
     /// </summary>
@@ -27,7 +31,7 @@ namespace SubscriptionUI
         public AddSubscriptionForm(WinFormsApplicationContext applicationContext)
         {
             this.applicationContext = applicationContext;
-            InitializeComponent();
+            this.InitializeComponent();
             this.LoadFormData();
         }
 
@@ -49,7 +53,7 @@ namespace SubscriptionUI
         {
             try
             {
-                User user = applicationContext.CurrentUser;
+                User user = this.applicationContext.CurrentUser;
                 if (user == null)
                 {
                     throw new Exception("No user logged in. Please log in to add a subscription.");
@@ -70,10 +74,10 @@ namespace SubscriptionUI
                     SelectionStrategy = (CoffeeSelectionStrategy)this.SelectionStrategyComboBox.SelectedItem,
                     BagSize = bagSize,
                     DeliveryFrequency = (DeliveryFrequency)this.DeliveryFrequencyComboBox.SelectedItem,
-                    StartDate = this.StartDatePicker.Value
+                    StartDate = this.StartDatePicker.Value,
                 };
 
-                Subscription subscription = applicationContext.SubscriptionHandler.AddSubscription(user, addSubscription);
+                Subscription subscription = this.applicationContext.SubscriptionHandler.AddSubscription(user, addSubscription);
                 MessageBox.Show($"Subscription added. Subscription ID: {subscription.ID}", "Added Subscription", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 this.Close();
             }

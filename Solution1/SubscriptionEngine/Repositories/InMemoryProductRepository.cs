@@ -1,9 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿// <copyright file="InMemoryProductRepository.cs" company="PlaceholderCompany">
+// Copyright (c) PlaceholderCompany. All rights reserved.
+// </copyright>
 
 namespace SubscriptionEngine.Repositories
 {
+    using System;
+    using System.Collections.Generic;
+    using System.Text;
+
     /// <summary>
     /// Represents in memory product repository.
     /// </summary>
@@ -25,7 +29,7 @@ namespace SubscriptionEngine.Repositories
                 throw new Exception("Product cannot be null.");
             }
 
-            products.Add(product);
+            this.products.Add(product);
         }
 
         /// <summary>
@@ -51,7 +55,7 @@ namespace SubscriptionEngine.Repositories
         /// <returns>The result of the get all operation.</returns>
         public List<Product> GetAll()
         {
-            return products;
+            return this.products;
         }
 
         /// <summary>
@@ -60,7 +64,7 @@ namespace SubscriptionEngine.Repositories
         /// <returns>The result of the get coffee products operation.</returns>
         public List<CoffeeProduct> GetCoffeeProducts()
         {
-            return products.OfType<CoffeeProduct>().ToList();
+            return this.products.OfType<CoffeeProduct>().ToList();
         }
     }
 }

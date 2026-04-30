@@ -109,8 +109,8 @@ namespace SubscriptionEngine.AccountManagement
         /// <returns>A new instance of a user corresponding to the specified role, or null if the role is not recognized.</returns>
         private User CreateUser(RegistrationRequest request)
         {
-
-            return request.Role switch             {
+            return request.Role switch
+            {
                 UserRole.Customer => new Customer(request.Name, request.DateOfBirth, request.Email, request.ShippingAddress, request.PaymentInformation),
                 UserRole.SystemAdministrator => new SystemAdministrator(request.Name, request.DateOfBirth, request.Email, request.ShippingAddress, request.PaymentInformation),
                 UserRole.Supplier => new Supplier(request.Name, request.DateOfBirth, request.Email, request.ShippingAddress, request.PaymentInformation),
